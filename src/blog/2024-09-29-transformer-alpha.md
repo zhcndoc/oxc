@@ -1,5 +1,6 @@
 ---
 title: Oxc Transformer Alpha 版本
+date: 2024-09-29
 outline: deep
 authors:
   - boshen
@@ -111,10 +112,10 @@ Oxc 使用更少的内存。
 转换 `parser.ts`（10777 行）的内存使用 - 使用 `/usr/bin/time -alh node` 测量：
 
 |       | 最大 RSS |
-| ----- | -------- |
-| oxc   | 51 MB    |
-| swc   | 67 MB    |
-| babel | 172 MB   |
+| ----- | ------- |
+| oxc   | 51 MB   |
+| swc   | 67 MB   |
+| babel | 172 MB  |
 
 ## 下一个版本
 

@@ -2,7 +2,7 @@
 search: false
 ---
 
-# Oxfmt 的配置选项。
+# Configuration options for Oxfmt.
 
 大多数选项与 Prettier 的选项相同，但并非全部。
 此外，有些选项是我们自己的扩展。
@@ -16,14 +16,95 @@ search: false
 - 语言：JS、JSX、TS、TSX
 - 默认值：`"always"`
 
+## associations
+
+类型：`array`
+
+Format matched files as the given language, instead of detecting it from the file name.
+e.g. Angular templates named `*.html`, or `*.wxml` files formatted as HTML.
+When a file matches multiple associations, the later one takes precedence (array order matters).
+
+- 默认：`[]`
+
+### associations[n]
+
+类型：`object`
+
+#### associations[n].excludeFiles
+
+类型：`string[]`
+
+Glob patterns to exclude from this association.
+
+一组 glob 模式。
+这些模式会与相对于配置文件目录的路径进行匹配。
+
+#### associations[n].files
+
+类型：`string[]`
+
+Glob patterns to match files for this association.
+
+一组 glob 模式。
+这些模式会与相对于配置文件目录的路径进行匹配。
+
+#### associations[n].language
+
+type: `"javascript" | "jsx" | "typescript" | "tsx" | "json" | "jsonc" | "json5" | "css" | "scss" | "less" | "graphql" | "yaml" | "markdown" | "toml" | "html" | "angular-html" | "vue" | "svelte" | "astro" | "handlebars" | "mdx"`
+
+The language to format matched files as, named by its Shiki id (as in Markdown code fences).
+
+## astro
+
+类型：`object | boolean`
+
+Options for Astro files, which are always formatted.
+Setting `true` resets to defaults, dropping options inherited from a parent scope.
+
+`true` or an object also enables ` ```astro ` code blocks in MDX, which Oxfmt formats through `prettier-plugin-astro`;
+`false` disables them.
+
+NOTE: For MDX, `prettier-plugin-astro` requires the `@astrojs/compiler-rs` package at runtime.
+Oxfmt does NOT bundle it, so install it in your project, otherwise formatting fails.
+
+- Languages: Astro, MDX
+- Default: Astro files formatted with the defaults below, MDX code blocks disabled
+
+### astro.allowShorthand
+
+类型：`boolean`
+
+Whether to normalize matching identifier attributes to shorthand or explicit form.
+When unset, the form that was written stays as-is.
+
+- Default: Unset
+
+### astro.compressHTML
+
+type: `"jsx" | "html" | "none"`
+
+Mirror of Astro's `compressHTML` config.
+Tells the formatter which whitespace the compiler will collapse, and so how the template lays out:
+`"jsx"` as JSX (as `prettier-plugin-astro` prints it), `"html"` and `"none"` as HTML.
+
+- Default: `"jsx"`
+
+### astro.skipFrontmatter
+
+类型：`boolean`
+
+Whether to skip formatting the frontmatter.
+
+- 默认值：`false`
+
 ## bracketSameLine
 
 类型：`boolean`
 
-将多行 HTML（HTML、JSX、Vue、Angular）元素的 `>` 放在最后一行的末尾，  
-而不是单独放在下一行（不适用于自闭合元素）。
+Put the `>` of a multi-line element at the end of the last line,
+instead of being alone on the next line (does not apply to self-closing elements).
 
-- 语言：JSX、TSX、HTML、Angular、Vue、MJML、Svelte
+- Languages: JSX, TSX, HTML, Angular, Vue, MJML, Svelte, Astro
 - 默认值：`false`
 
 ## bracketSpacing
@@ -39,9 +120,22 @@ search: false
 
 类型：`"auto" | "off"`
 
-控制是否格式化文件中嵌入的部分（例如，CSS-in-JS 或 JS-in-Vue 等）。
+Control whether to format embedded parts in the file.
+For example:
 
-- 语言：JS、JSX、TS、TSX、HTML、Vue、Angular、Svelte、Markdown、MDX（包含嵌入代码的语言）
+- CSS-in-JS: template literal
+- JS-in-Vue: `<script>` block
+- JS-in-Markdown: code fence
+- YAML-in-CSS/Markdown: front matter
+
+With `"off"`, these parts are kept as-is.
+
+NOTE: Some languages behave differently.
+For Svelte, `{}` expressions and block heads are Svelte's own syntax and are still formatted; `<script>` and `<style>` are kept as-is.
+For Astro, the frontmatter and `{}` expressions are Astro's own language and are still formatted
+(use `astro.skipFrontmatter` to keep the frontmatter as-is); `<script>` and `<style>` are kept as-is.
+
+- Languages: JS, JSX, TS, TSX, CSS, SCSS, Less, HTML, Vue, Angular, Svelte, Astro, Markdown, MDX
 - 默认值：`"auto"`
 
 ## endOfLine
@@ -70,9 +164,11 @@ search: false
 
 类型：`"css" | "strict" | "ignore"`
 
-指定 HTML、Vue、Angular 和 Handlebars 的全局空白敏感度。
+Specify the global whitespace sensitivity.
 
-- 语言：HTML、Angular、Vue、Handlebars、Svelte
+For Astro, it applies under `astro.compressHTML: "html"` and `"none"`; `"jsx"` lays out the template as JSX.
+
+- Languages: HTML, Angular, Vue, Handlebars, Svelte, Astro
 - 默认值：`"css"`
 
 ## ignorePatterns
@@ -101,11 +197,10 @@ search: false
 
 启用 JSDoc 注释格式化。
 
-启用时，JSDoc 注释会被标准化和重新格式化：
-标签别名被规范化，描述首字母大写，
-长行被换行，短注释被折叠为单行。
+Normalizes JSDoc comments: tag aliases are canonicalized, descriptions are capitalized,
+long lines are wrapped, and short comments are collapsed to single-line.
 
-传递 `true` 或对象以使用默认值启用，或省略/设置 `false` 以禁用。
+Pass `true` or an object to enable, `false` to disable.
 
 - 语言：JS、JSX、TS、TSX
 - 默认：禁用
@@ -140,9 +235,11 @@ search: false
 
 如何格式化注释块。
 
-- `"singleLine"` — 尽可能转换为单行 `/** content */`。
-- `"multiline"` — 始终使用多行格式。
-- `"keep"` — 保留原始格式。
+- `"singleLine"`: Convert to single-line `/** content */` when possible
+- `"multiline"`: Always use multi-line format
+- `"keep"`: Preserve original formatting
+
+By default, comments are collapsed to a single line when possible.
 
 - 默认：`"singleLine"`
 
@@ -176,8 +273,10 @@ search: false
 
 在打印宽度处换行描述行的策略。
 
-- `"greedy"` — 始终重新换行文本以适应打印宽度。
-- `"balance"` — 如果所有行都适合打印宽度，则保留原始换行符。
+- `"greedy"`: Always re-wrap text to fit within print width
+- `"balance"`: Preserve original line breaks if all lines fit within print width
+
+By default, description lines are always re-wrapped.
 
 - 默认：`"greedy"`
 
@@ -211,7 +310,9 @@ search: false
 
 在 JSX 中使用单引号而不是双引号。
 
-- 语言：JSX、TSX
+For Astro, it applies to the template under `astro.compressHTML: "jsx"`, laid out as JSX.
+
+- Languages: JSX, TSX, Astro
 - 默认值：`false`
 
 ## objectWrap
@@ -282,9 +383,11 @@ Glob 模式，用于匹配此覆盖的文件。
 
 如何包裹文本。
 
-默认情况下，格式化器不会更改 Markdown 文本中的换行，因为某些服务使用对换行敏感的渲染器，例如 GitHub 评论和 BitBucket。
-要将文本换行到打印宽度，请将此选项更改为 `"always"`。
-如果您希望强制所有文本块位于单行，并依赖编辑器/查看器的软换行，可以使用 `"never"`。
+- `"always"`: Wrap prose to the print width
+- `"never"`: Put each prose block on a single line, relying on editor/viewer soft wrapping
+- `"preserve"`: Keep wrapping as-is
+
+By default, wrapping is preserved, since some services use a linebreak-sensitive renderer (e.g. GitHub comments, BitBucket).
 
 - 语言：Markdown、MDX、YAML
 - 默认值：`"preserve"`
@@ -311,9 +414,9 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`boolean`
 
-在 HTML、Vue 和 JSX 中强制每行单个属性。
+Enforce single attribute per line.
 
-- 语言：JSX、TSX、HTML、Angular、Vue、MJML、Svelte
+- Languages: JSX, TSX, HTML, Angular, Vue, MJML, Svelte, Astro
 - 默认值：`false`
 
 ## 单引号
@@ -324,7 +427,7 @@ Glob 模式，用于匹配此覆盖的文件。
 
 对于 JSX，您可以设置 `jsxSingleQuote` 选项。
 
-- 语言：JS、JSX、TS、TSX、CSS、Less、SCSS、Markdown、MDX、YAML、Handlebars、Svelte
+- Languages: JS, JSX, TS, TSX, CSS, Less, SCSS, Markdown, MDX, YAML, Handlebars, Svelte, Astro
 - 默认值：`false`
 - 覆盖 `.editorconfig.quote_type`
 
@@ -334,10 +437,9 @@ Glob 模式，用于匹配此覆盖的文件。
 
 排序 import 语句。
 
-使用与 [eslint-plugin-perfectionist/sort-imports](https://perfectionist.dev/rules/sort-imports) 类似的算法。
-详细信息，请参阅每个字段的文档。
+Uses a similar algorithm to [eslint-plugin-perfectionist/sort-imports](https://perfectionist.dev/rules/sort-imports).
 
-传递 `true` 或对象以启用并使用默认值，或省略/设置为 `false` 以禁用。
+Pass `true` or an object to enable, `false` to disable.
 
 - 语言：JS、JSX、TS、TSX
 - 默认：禁用
@@ -348,14 +450,11 @@ Glob 模式，用于匹配此覆盖的文件。
 
 定义您自己的组以匹配非常具体的导入。
 
-`customGroups` 列表是有序的：将使用第一个匹配元素的定义。
-自定义组比任何预定义组具有更高的优先级。
+The first matching definition is used, and custom groups take precedence over predefined groups.
+To give a predefined group precedence, define an equivalent custom group and put it first.
 
-如果您希望预定义组优先于自定义组，
-您必须编写一个与预定义组作用相同的自定义组定义，并将其放在列表的最前面。
-
-如果您指定了多个条件，如 `elementNamePattern`、`selector` 和 `modifiers`，
-则所有条件都必须满足才能匹配自定义组（与逻辑）。
+When multiple conditions (`elementNamePattern`, `selector`, `modifiers`) are specified,
+all of them must match.
 
 注意：预定义的组名（例如 `side_effect`、`external`）和 `unknown` 是保留名称，不能用作 `groupName`。
 
@@ -385,8 +484,8 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`array`
 
-用于匹配导入特征的修饰符。
-所有指定的修饰符都必须存在（与逻辑）。
+Modifiers to match the import characteristics.
+All specified modifiers must match.
 
 ###### sortImports.customGroups[n].modifiers[n]
 
@@ -404,52 +503,51 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`array`
 
-指定用于排序的预定义导入组列表。
+List of import groups for sorting.
 
-每个导入将被分配一个在 groups 选项中指定的单一组（如果未找到匹配项，则为 `unknown` 组）。
-`groups` 选项中项目的顺序决定了组的排序方式。
+Each import is assigned to a single group (or `unknown` if none matches), and groups are ordered as listed.
+Within a group, imports are sorted according to `order`, `ignoreCase`, etc.
 
-在给定组内，成员将根据 type、order、ignoreCase 等选项进行排序。
+A predefined group name is a single selector with optional modifiers, joined by `-` (e.g. `type-external`).
+Modifiers can be in any order, but the selector must come last.
 
-可以通过将单个组放在数组中将它们组合在一起。
-该数组中组的顺序无关紧要。
-数组中组的所有成员将一起排序，就像它们是单个组的一部分一样。
+Selectors, from most to least important:
 
-预定义组的特征在于单个选择器和潜在多个修饰符。
-您可以按任何顺序输入修饰符，但选择器必须始终放在最后。
+- `type`: TypeScript type imports.
+- `side_effect_style`: Side effect style imports.
+- `side_effect`: Side effect imports.
+- `style`: Style imports.
+- `index`: Main file from the current directory.
+- `sibling`: Modules from the same directory.
+- `parent`: Modules from the parent directory.
+- `subpath`: Node.js subpath imports.
+- `internal`: Your internal modules.
+- `builtin`: Node.js Built-in Modules.
+- `external`: External modules installed in the project.
+- `import`: Any import.
 
-选择器列表按重要性从高到低排序：
+Modifiers, from most to least important:
 
-- `type` — TypeScript 类型导入。
-- `side_effect_style` — 副作用样式导入。
-- `side_effect` — 副作用导入。
-- `style` — 样式导入。
-- `index` — 当前目录的主文件。
-- `sibling` — 同一目录的模块。
-- `parent` — 父目录的模块。
-- `subpath` — Node.js 子路径导入。
-- `internal` — 您的内部模块。
-- `builtin` — Node.js 内置模块。
-- `external` — 项目中安装的外部模块。
-- `import` — 任何导入。
+- `side_effect`: Side effect imports.
+- `type`: TypeScript type imports.
+- `value`: Value imports.
+- `default`: Imports containing the default specifier.
+- `wildcard`: Imports containing the wildcard (`* as`) specifier.
+- `named`: Imports containing at least one named specifier.
 
-修饰符列表按重要性从高到低排序：
+Wrap groups in an array to sort them together as a single group.
+The order within the array is only used to break ties between imports from the same source,
+e.g. `["type-external", "value-external"]` puts `import type { T } from "a"` before `import { v } from "a"`.
+Like the order of groups, it is not reversed by `order: "desc"`.
 
-- `side_effect` — 副作用导入。
-- `type` — TypeScript 类型导入。
-- `value` — 值导入。
-- `default` — 包含默认说明符的导入。
-- `wildcard` — 包含通配符（`* as`）说明符的导入。
-- `named` — 包含至少一个命名说明符的导入。
+To override `newlinesBetween` at a specific group boundary,
+put a `{ "newlinesBetween": boolean }` marker object at that position.
 
 - 默认值：见下文
 
 ```json
 ["builtin", "external", ["internal", "subpath"], ["parent", "sibling", "index"], "style", "unknown"]
 ```
-
-此外，您可以通过在 `groups` 列表中的所需位置包含 `{ "newlinesBetween": boolean }` 标记对象，
-来覆盖特定组边界的全局 `newlinesBetween` 设置。
 
 #### sortImports.groups[n]
 
@@ -463,7 +561,7 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`boolean`
 
-指定排序是否区分大小写。
+Ignore case when sorting.
 
 - 默认值：`true`
 
@@ -471,9 +569,7 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`string[]`
 
-指定用于识别内部导入的前缀。
-
-这对于区分您自己的模块和外部依赖项很有用。
+Prefixes for identifying internal imports.
 
 - 默认值：`["~/", "@/", "#"]`
 
@@ -481,9 +577,7 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`boolean`
 
-指定是否在组之间添加空行。
-
-当为 `false` 时，组之间不添加空行。
+Add newlines between groups.
 
 - 默认值：`true`
 
@@ -491,7 +585,10 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`"asc" | "desc"`
 
-指定按升序还是降序排序项目。
+Sort in ascending or descending order.
+
+This applies to import sources only;
+the order of `groups` (and of entries within a group) is kept as is.
 
 - 默认值：`"asc"`
 
@@ -499,9 +596,9 @@ Glob 模式，用于匹配此覆盖的文件。
 
 类型：`boolean`
 
-启用使用注释将导入分隔为逻辑组。
+Use comments to separate imports into logical groups.
 
-当为 `true` 时，所有注释都将被视为分隔符，创建分区。
+When `true`, all comments are treated as delimiters.
 
 ```js
 import { b1, b2 } from "b";
@@ -516,10 +613,9 @@ import { c } from "c";
 
 类型：`boolean`
 
-启用空行将导入分隔为逻辑组。
+Use empty lines to separate imports into logical groups.
 
-当为 `true` 时，如果导入之间有空行，格式化器将不会排序导入。
-这有助于保持逻辑上分离的成员组的定义顺序。
+When `true`, imports are not sorted across an empty line.
 
 ```js
 import { b1, b2 } from "b";
@@ -534,9 +630,9 @@ import { c } from "c";
 
 类型：`boolean`
 
-指定是否应对副作用导入进行排序。
+Sort side effect imports.
 
-默认情况下，出于安全原因，排序副作用导入是禁用的。
+Disabled by default for safety reasons.
 
 - 默认值：`false`。
 
@@ -546,9 +642,8 @@ import { c } from "c";
 
 排序 `package.json` 键。
 
-该算法与 [prettier-plugin-sort-packagejson](https://github.com/matzkoh/prettier-plugin-packagejson) 不兼容。
-但我们认为它更清晰且更易于导航。
-详细信息，请参阅每个字段的文档。
+The order is NOT compatible with [prettier-plugin-packagejson](https://github.com/matzkoh/prettier-plugin-packagejson),
+but we believe it is clearer and easier to navigate.
 
 - 语言：JSON（仅限 `package.json`）
 - 默认值：`true`
@@ -567,13 +662,12 @@ import { c } from "c";
 
 排序 Tailwind CSS 类。
 
-使用与 [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) 相同的算法。  
-选项名称省略了原始插件中使用的 `tailwind` 前缀（例如，`config` 而不是 `tailwindConfig`）。  
-详细信息，请参阅每个字段的文档。
+Uses the same algorithm as [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss).
+Option names omit the `tailwind` prefix used in the original plugin (e.g. `config` instead of `tailwindConfig`).
 
-传递 `true` 或对象以启用并使用默认值，或省略/设置为 `false` 以禁用。
+Pass `true` or an object to enable, `false` to disable.
 
-- 语言：JS、JSX、TS、TSX、HTML、Vue、Angular、Handlebars、CSS、SCSS、Less、Svelte
+- Languages: JS, JSX, TS, TSX, HTML, Vue, Angular, Handlebars, CSS, SCSS, Less, Svelte, Astro
 - 默认：禁用
 
 ### sortTailwindcss.attributes
@@ -638,24 +732,23 @@ import { c } from "c";
 
 类型：`object | boolean`
 
-prettier-plugin-svelte 的选项。
+Options for Svelte files, which are always formatted.
+Setting `true` resets to defaults, dropping options inherited from a parent scope.
 
-传递 `true` 或对象可启用 `.svelte` 文件格式化，
-或传递 `false`（在覆盖中很方便）/省略以禁用。
-设置为 `true` 会重置为默认值——从父作用域继承的任何选项都会被丢弃。
+`true` or an object also enables ` ```svelte ` code blocks in MDX, which Oxfmt formats through `prettier-plugin-svelte`;
+`false` disables them.
 
-注意：`prettier-plugin-svelte` 在运行时需要 `svelte` 包（`svelte/compiler`），
-但 Oxfmt 不会捆绑或自动安装它。
-您必须在项目中自行安装 `svelte`，否则格式化将在运行时失败。
+NOTE: For MDX, `prettier-plugin-svelte` requires the `svelte` package (`svelte/compiler`) at runtime.
+Oxfmt does NOT bundle it, so install it in your project, otherwise formatting fails.
 
-- 语言：Svelte
-- 默认：禁用
+- Languages: Svelte, MDX
+- Default: Svelte files formatted with the defaults below, MDX code blocks disabled
 
 ### svelte.allowShorthand
 
 类型：`boolean`
 
-当属性名称和表达式相同时，是否允许使用属性简写。
+Whether to allow attribute shorthand if attribute name and expression are the same.
 
 - 默认值：`true`
 
@@ -669,11 +762,11 @@ prettier-plugin-svelte 的选项。
 
 ### svelte.sortOrder
 
-类型：`string`
+type: `"options-scripts-markup-styles" | "options-scripts-styles-markup" | "options-markup-styles-scripts" | "options-markup-scripts-styles" | "options-styles-markup-scripts" | "options-styles-scripts-markup" | "scripts-options-markup-styles" | "scripts-options-styles-markup" | "markup-options-styles-scripts" | "markup-options-scripts-styles" | "styles-options-markup-scripts" | "styles-options-scripts-markup" | "scripts-markup-options-styles" | "scripts-styles-options-markup" | "markup-styles-options-scripts" | "markup-scripts-options-styles" | "styles-markup-options-scripts" | "styles-scripts-options-markup" | "scripts-markup-styles-options" | "scripts-styles-markup-options" | "markup-styles-scripts-options" | "markup-scripts-styles-options" | "styles-markup-scripts-options" | "styles-scripts-markup-options" | "none"`
 
-Svelte 组件各部分的打印顺序。
-格式：按您希望的顺序用 `-` 连接关键字 `options`、`scripts`、`markup`、`styles`；
-如果您不想重新排序任何内容，则使用 `none`。
+The order in which Svelte component sections are printed:
+`options`, `scripts`, `markup` and `styles` joined with `-` in the desired order,
+or `none` to keep the original order.
 
 - 默认值：`"options-scripts-markup-styles"`
 

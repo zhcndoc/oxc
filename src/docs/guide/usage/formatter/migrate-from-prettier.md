@@ -1,5 +1,6 @@
 ---
 title: "从 Prettier 迁移 | Oxfmt"
+description: 从 Prettier 切换到 Oxfmt，包括配置迁移和已知的输出差异。
 ---
 
 # 从 Prettier 迁移
@@ -50,7 +51,7 @@ npx skills add https://github.com/oxc-project/oxc --skill migrate-oxfmt
 
 ## 迁移之前
 
-对于许多配置，Oxfmt 与 Prettier v3.8 兼容。
+对于许多配置，Oxfmt 与 Prettier v3.10.1 兼容。
 
 主要区别：
 
@@ -60,9 +61,15 @@ npx skills add https://github.com/oxc-project/oxc --skill migrate-oxfmt
 
 详见 [不支持的功能](/docs/guide/usage/formatter/unsupported-features)，文件类型支持参见 [兼容性矩阵](/compatibility)。
 
-## 步骤 1：升级 Prettier 到 v3.8（可选）
+### 已知差异 {#known-divergences}
 
-Oxfmt 的输出与 Prettier v3.8 最为接近。先升级可以将格式化差异降到最低。
+Oxfmt 以 Prettier 的输出为基线，但在输出改变代码含义或相似情况的格式不一致时，会采用不同输出。参见 [超越 Prettier](/docs/guide/usage/formatter/beyond-prettier)，了解原因、示例和 [全部差异](/docs/guide/usage/formatter/beyond-prettier#all-divergences)。
+
+如果迁移后发现的差异已列出，则是预期行为，无需恢复原格式。其他差异均按缺陷处理，请 [报告](https://github.com/oxc-project/oxc/issues)。
+
+## 第 1 步：升级到 Prettier v3.10.1（可选） {#step-1-upgrade-prettier-to-v3-10-1-optional}
+
+Oxfmt 的输出与 Prettier v3.10.1 最接近。先升级可以尽量减少格式差异。
 
 ## 步骤 2：安装 Oxfmt
 
@@ -90,6 +97,8 @@ $ deno add -D npm:oxfmt@latest
 
 :::
 
+<a id="step-3-migrate-configuration"></a>
+
 ## 步骤 3：迁移配置
 
 Oxfmt 使用 `.oxfmtrc.json`、`.oxfmtrc.jsonc`、`oxfmt.config.ts` 或 `oxfmt.config.mts`。基本示例：
@@ -102,6 +111,26 @@ Oxfmt 使用 `.oxfmtrc.json`、`.oxfmtrc.jsonc`、`oxfmt.config.ts` 或 `oxfmt.c
 ```
 
 运行 `oxfmt --migrate prettier` 自动转换你的 Prettier 配置。
+
+它会读取当前目录的 Prettier 配置，并创建 `.oxfmtrc.json`：
+
+- 支持的配置格式：
+  - `package.json` 中的 `prettier` 字段，包括可共享配置
+  - `.prettierrc`（仅 JSON）、`.prettierrc.json`
+  - JS/TS 配置（`.prettierrc.*`、`prettier.config.*`）
+- YAML、JSON5 和 TOML 配置不受支持。请先转换为 JSON 或 JS。
+- 只迁移与 Prettier 兼容的选项。其他选项会跳过，并给出警告。
+- 迁移 `overrides` 时会将 `overrides[].options.parser` 转为 [`associations`](./config#associations)。
+- 将 `.prettierignore` 中的模式迁移到 `ignorePatterns`。
+- `prettier-plugin-tailwindcss`、`prettier-plugin-svelte`、`prettier-plugin-astro` 和 `prettier-plugin-packagejson` 的选项会迁移到对应的内置功能。其他插件会跳过，并给出警告。
+- 未指定时会将 `printWidth` 设置为 `80`，以保留 Prettier 的默认值。
+  - 如果改为使用 `.editorconfig` 中的 `max_line_length`，则不设置该项，因为 Oxfmt 也会读取它。
+
+需要手动处理的事项：
+
+- JS/TS 配置会求值，并作为静态值迁移。请将所有逻辑（例如按环境分支）移植到 `oxfmt.config.ts`。
+- 迁移不会查找嵌套配置。请在每个包含 Prettier 配置的目录下运行 `oxfmt --migrate prettier`。
+- 检查最后输出的警告。
 
 ### `prettierrc.js` 示例
 
@@ -216,7 +245,7 @@ npm run format
 
 ### 将 `.prettierignore` 替换为 `"ignorePatterns"`
 
-如果你不再使用 Prettier，可以选择将其内容从 `.prettierignore` 移动到 Oxfmt 配置中的 `"ignorePatterns"`。请注意，`.prettierignore` 全局生效，而 `ignorePatterns` 仅作用于其所属的配置文件。在 [嵌套配置](./config#create-a-config-file) 设置中，这可能会改变哪些文件会被忽略。更多信息请参见 [忽略文件](/docs/guide/usage/formatter/ignore-files)。
+如果已不再使用 Prettier，可以将 `.prettierignore` 的内容迁移到 Oxfmt 配置的 `"ignorePatterns"`。`oxfmt --migrate prettier` 已自动进行这项迁移，因此之后可删除 `.prettierignore`。请注意，`.prettierignore` 全局生效，而 `ignorePatterns` 的作用域由所在配置文件决定。在 [嵌套配置](./config#create-a-config-file) 中，这可能改变被忽略的文件。详情见 [忽略文件](/docs/guide/usage/formatter/ignore-files)。
 
 ### 更新 `// prettier-ignore` 注释
 

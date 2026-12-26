@@ -1,11 +1,11 @@
 ---
 title: "typescript/consistent-type-exports | Oxlint"
 rule: "typescript/consistent-type-exports"
-category: "样式"
+category: "Style"
 version: "0.0.8"
 default: false
 type_aware: true
-fix: "none"
+fix: "fixable_fix"
 upstream: "https://typescript-eslint.io/rules/consistent-type-exports/"
 ---
 

@@ -87,7 +87,7 @@ export default defineConfig({
 
 当未设置 `oxc.typeAware` 时，编辑器使用根配置中的 `options.typeAware` 值。当显式设置时，它会覆盖配置值。
 
-您还需要确保项目中安装了 `oxlint-tsgolint`。请参阅 [类型感知 linting 文档](/docs/guide/usage/linter/type-aware) 了解更多详情。
+还需要在项目中安装 `tsrs` 或 `oxlint-tsgolint`。详情见 [类型感知检查安装指南](/docs/guide/usage/linter/type-aware#installation)。
 
 ### 参考
 

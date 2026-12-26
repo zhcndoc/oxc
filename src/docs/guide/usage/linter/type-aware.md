@@ -5,9 +5,9 @@ description: 使用类型信息进行 lint。
 
 # 类型感知 Lint
 
-类型感知 lint 使得一些依赖 TypeScript 类型系统的规则成为可能，例如检测未处理的 promise 或不安全的赋值。在 Oxlint 中，类型感知 lint 由 [`tsgolint`](https://github.com/oxc-project/tsgolint) 提供，并集成到 Oxlint CLI 和配置系统中。
+类型感知检查会启用依赖 TypeScript 类型系统的规则，例如检测未处理的 Promise 或不安全的赋值。Oxlint 为这些规则提供两个后端：[`tsgolint`](https://github.com/oxc-project/tsgolint) 和 [`tsrs`](https://github.com/oxc-project/tsrs)。两者使用相同的 Oxlint CLI 标志和配置。
 
-类型感知 lint 目前支持来自 typescript-eslint 的 [59/61](https://github.com/oxc-project/tsgolint/tree/main?tab=readme-ov-file#implemented-rules) 条类型感知规则。规则覆盖率、性能和兼容性仍在持续改进中。
+类型感知检查目前支持 typescript-eslint 的 [62 条类型感知规则中的 60 条](https://github.com/oxc-project/tsgolint/tree/main?tab=readme-ov-file#implemented-rules)。规则覆盖率、性能和兼容性仍在持续改进。
 
 ## 概览
 
@@ -16,12 +16,17 @@ Oxlint 将职责划分给两个组件：
 - **Oxlint（Rust）**
   负责文件遍历、忽略逻辑、配置、非类型感知规则以及报告输出。
 
-- **tsgolint（Go）**
-  使用 [`typescript-go`](https://github.com/microsoft/typescript-go) 构建 TypeScript 程序并执行类型感知规则，然后将结构化诊断结果返回给 Oxlint。
+- **类型感知后端（`tsgolint` 或 `tsrs`）**负责构建 TypeScript 程序、执行类型感知规则，并向 Oxlint 返回结构化诊断信息。
+
+<a id="installation"></a>
 
 ## 安装
 
-类型感知 lint 需要额外依赖：
+::: tip 使用 tsrs 代替 tsgolint
+要试用基于 Rust 的后端，请升级 Oxlint 并安装 `tsrs` 代替 `oxlint-tsgolint`，例如运行 `pnpm add -D oxlint@latest tsrs@latest`。安装后 Oxlint 会自动使用 `tsrs`。可照常使用 `--type-aware` 或 `options.typeAware: true`。详情见 [tsrs 发布公告](/blog/2026-11-17-faster-type-aware-linting-with-tsrs#try-it)。
+:::
+
+要将 `tsgolint` 用作后端，请安装 `oxlint-tsgolint`：
 
 ::: code-group
 
@@ -137,18 +142,9 @@ export default defineConfig({
 
 :::
 
-`--type-check` 的优先级高于配置文件。例如，`oxlint --type-check -c .oxlintrc.json` 即使该配置将 `options.typeCheck` 设为 `false`，也会启用类型检查。
+`--type-check` 的优先级高于配置文件中的 `options.typeCheck`。要使用它，须先用 `--type-aware` 或 `options.typeAware: true` 启用类型感知检查。
 
-这种模式可以在 CI 中替代单独的 `tsc --noEmit` 步骤：
-
-```bash
-# 之前
-tsc --noEmit
-oxlint
-
-# 之后
-oxlint --type-aware --type-check
-```
+Oxlint 遵循你的 [忽略模式](./ignore-files)：`--type-check` 只报告 Oxlint 检查范围内的文件的类型错误。要检查整个 TypeScript 项目（包括 Oxlint 忽略的文件），请单独运行 `tsc --noEmit`。
 
 ## 配置类型感知规则
 
@@ -240,28 +236,14 @@ eslint/no-caller                                                 0.253      0.1%
 ...
 ```
 
-`native` 规则在 Oxlint 内部运行，而由 tsgolint 运行的规则则标记为 `type-aware`。除非启用，否则耗时收集不会产生开销。启用后，它会增加测量开销，因此应使用报告比较同一次运行中的规则，而不是将其作为端到端基准。
-
-## 禁用注释
-
-类型感知规则支持行内禁用注释：
-
-```ts
-// oxlint-disable-next-line typescript/no-floating-promises
-doSomethingAsync();
-```
-
-使用以下命令报告未使用的禁用注释：
-
-```bash
-oxlint --type-aware --report-unused-disable-directives
-```
+`native` 规则在 Oxlint 中执行，由类型感知后端执行的规则则标记为 `type-aware`。只有开启计时才会产生额外开销。启用后，可用报告比较同一次运行中的规则，不宜将报告当作端到端基准测试。
 
 ## TypeScript 兼容性
 
-类型感知 lint 由 `typescript-go` 提供支持。
+`tsgolint` 使用 TypeScript 7.0 的 Go 实现。[`tsrs`](/docs/guide/usage/typechecker) 是基于 TypeScript 7.1 的 Rust 移植版。使用任一后端均无需单独安装 TypeScript。
 
-- 需要 TypeScript **7.0+**
+两个后端都遵循 TypeScript 7 的配置规则：
+
 - 某些旧版 `tsconfig` 选项不受支持（例如 `tsconfig.json` 中的 `baseUrl`）
 - 如果你使用的是在 TypeScript 6.0 中已弃用或在 TypeScript 7.0 中已移除的配置选项/功能，你需要先迁移代码库
 - 在启用 `--type-check` 时会报告无效选项

@@ -78,23 +78,22 @@ const result = await transform("lib.js", sourceCode, {
 “Inject” 功能提供了一种用模块导入来替换全局变量的方法。此功能类似于 [esbuild 的 `inject` 选项](https://esbuild.github.io/api/#inject) 和 [`@rollup/plugin-inject`](https://github.com/rollup/plugins/tree/master/packages/inject)。
 
 ```js
-// 输入
-const foo = new Promise((resolve) => resolve(1));
-
-// 输出
-import { Promise as P } from "es6-promise";
-const foo = new P((resolve) => resolve(1));
-```
-
-```js
-// 示例
 import { transform } from "oxc-transform";
 
+const sourceCode = "const foo = new Promise((resolve) => resolve(1));";
 const result = await transform("lib.js", sourceCode, {
   inject: {
-    P: ["es6-promise", "Promise"],
+    Promise: ["es6-promise", "Promise"],
   },
 });
+console.log(result.code);
+```
+
+输出：
+
+```js
+import { Promise } from "es6-promise";
+const foo = new Promise((resolve) => resolve(1));
 ```
 
 每个 `inject` 条目都会将一个表达式映射到一个导入的标识符。其键必须是一个标识符（例如 `__DEV__`），或由标识符组成的点分序列（例如 `process.env.NODE_ENV`）。其值必须是导入源字符串，或者是由导入源和导入名称组成的字符串元组（`*` 表示命名空间导入）。

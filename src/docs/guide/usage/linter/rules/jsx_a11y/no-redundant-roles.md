@@ -1,11 +1,11 @@
 ---
 title: "jsx-a11y/no-redundant-roles | Oxlint"
 rule: "jsx-a11y/no-redundant-roles"
-category: "正确性"
+category: "Correctness"
 version: "0.2.1"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "conditional_suggestion"
 upstream: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/main/docs/rules/no-redundant-roles.md"
 ---
 

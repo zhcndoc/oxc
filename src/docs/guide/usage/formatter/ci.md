@@ -13,10 +13,11 @@ description: 在 CI 中或作为 git 钩子运行 Oxfmt。
 
 ### GitHub Actions
 
-首先，如果你还没有的话，在你的 `package.json` 中添加一个 `fmt:check` 脚本：
+提交 `pnpm-lock.yaml`，并在 `package.json` 中设置 pnpm 版本及 `fmt:check` 脚本：
 
 ```json [package.json]
 {
+  "packageManager": "pnpm@11.24.0",
   "scripts": {
     "fmt:check": "oxfmt --check"
   }
@@ -33,7 +34,8 @@ on:
   push:
     branches: [main]
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   format:
@@ -48,7 +50,7 @@ jobs:
           node-version: lts/*
           cache: pnpm
 
-      # 或者 yarn, npm 等。
+      # Or yarn, npm, etc.
       - run: pnpm install --frozen-lockfile
       - run: pnpm run fmt:check
 ```
@@ -62,7 +64,7 @@ jobs:
 下面是一个你可以使用的 GitHub Actions 工作流示例：
 
 ```yaml [.github/workflows/autofix.yml]
-name: autofix.ci # 需要使用此名称
+name: autofix.ci # needs to use this name
 
 on:
   pull_request:
@@ -85,15 +87,15 @@ jobs:
           node-version: lts/*
           cache: pnpm
 
-      # 或者 yarn, npm 等。
+      # Or yarn, npm, etc.
       - run: pnpm install --frozen-lockfile
 
-      # 运行 oxfmt 以写入更改，如果存在任何差异，autofix.ci 将提交它们。
-      # 如果你还没有的话，确保在你的 `package.json` 中添加一个 `fmt` 脚本。
+      # Run oxfmt to write changes, autofix.ci will commit them if there are any differences.
+      # Be sure to add a `fmt` script to your `package.json` if you haven't already.
       - run: pnpm run fmt
 
-      # 注意：强烈建议使用此 action 的最新 SHA 哈希值而不是版本号。（详见 https://autofix.ci/setup）
-      - uses: autofix-ci/action@1.3.2
+      # NOTE: It is strongly recommended to use the latest SHA hash for this action instead of the version number. (See https://autofix.ci/setup for more details.)
+      - uses: autofix-ci/action@v1.3.2
 ```
 
 ### GitLab CI

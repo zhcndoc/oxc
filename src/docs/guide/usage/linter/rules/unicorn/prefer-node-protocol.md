@@ -32,12 +32,14 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ```javascript
 import fs from "fs";
+const fsPromises = process.getBuiltinModule("fs/promises");
 ```
 
 此规则的**正确**代码示例：
 
 ```javascript
 import fs from "node:fs";
+const fsPromises = process.getBuiltinModule("node:fs/promises");
 ```
 
 ## 如何使用

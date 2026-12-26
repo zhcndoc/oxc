@@ -33,6 +33,7 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 ```js
 const thing = 123;
 afterAll(() => {});
+describe("foo", () => {});
 ```
 
 以下是此规则的**正确**代码示例：
@@ -41,6 +42,8 @@ afterAll(() => {});
 const thing = 123;
 
 afterAll(() => {});
+
+describe("foo", () => {});
 ```
 
 ## 如何使用

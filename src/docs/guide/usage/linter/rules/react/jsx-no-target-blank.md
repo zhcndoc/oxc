@@ -5,7 +5,7 @@ category: "Pedantic"
 version: "0.2.5"
 default: false
 type_aware: false
-fix: "pending"
+fix: "conditional_suggestion"
 upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-no-target-blank.md"
 ---
 
@@ -48,8 +48,8 @@ var Hello = <a target="_blank" href="/absolute/path/in/the/host"></a>;
 var Hello = <a></a>;
 ```
 
-[`noreferrer` 文档]: https://html.spec.whatwg.org/multipage/links.html#link-type-noreferrer
-[`noopener` 文档]: https://html.spec.whatwg.org/multipage/links.html#link-type-noopener
+[`noreferrer` docs]: https://html.spec.whatwg.org/multipage/links.html#link-type-noreferrer
+[`noopener` docs]: https://html.spec.whatwg.org/multipage/links.html#link-type-noopener
 
 ## 配置
 

@@ -1,5 +1,6 @@
 ---
 title: Oxlint JS 插件预览
+date: 2025-10-09
 authors:
   - overlookmotel
   - cameron

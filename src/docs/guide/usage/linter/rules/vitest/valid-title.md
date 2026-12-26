@@ -1,7 +1,7 @@
 ---
 title: "vitest/valid-title | Oxlint"
 rule: "vitest/valid-title"
-category: "正确性"
+category: "Correctness"
 version: "0.0.14"
 default: false
 type_aware: false
@@ -66,8 +66,14 @@ interface Options {
   ignoreTypeOfDescribeName?: boolean;
   allowArguments?: boolean;
   disallowedWords?: string[];
-  mustNotMatch?: Partial<Record<"describe" | "test" | "it", string>> | string;
-  mustMatch?: Partial<Record<"describe" | "test" | "it", string>> | string;
+  mustNotMatch?:
+    | Partial<Record<"describe" | "test" | "it", string | [string, string?]>>
+    | string
+    | [string, string?];
+  mustMatch?:
+    | Partial<Record<"describe" | "test" | "it", string | [string, string?]>>
+    | string
+    | [string, string?];
 }
 ```
 

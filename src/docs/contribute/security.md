@@ -11,6 +11,10 @@ Please inform [@boshen](https://github.com/Boshen) if you notice any oversights.
 
 https://www.npmjs.com/~boshen and https://crates.io/users/Boshen are the only accounts with publish access to our packages and crates.
 
+## 报告安全漏洞 {#reporting-a-vulnerability}
+
+要报告安全漏洞，请遵循 [我们的组织安全政策](https://github.com/oxc-project/.github/blob/main/SECURITY.md)。
+
 ## github.com
 
 - Required two-factor authentication for everyone in the organization

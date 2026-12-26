@@ -6,10 +6,11 @@ title: 入门指南
 
 [Oxc 是什么？](/docs/guide/what-is-oxc)
 
-## 代码检查或格式化代码库
+## 检查、格式化或对代码库进行类型检查 {#lint-format-or-type-check-a-codebase}
 
 - 代码检查：[Oxlint](/docs/guide/usage/linter)
 - 格式化：[Oxfmt](/docs/guide/usage/formatter)。
+- 类型检查：[类型检查器](/docs/guide/usage/typechecker)
 
 ## 基于 Oxc 构建工具
 

@@ -1,11 +1,11 @@
 ---
 title: "typescript/dot-notation | Oxlint"
 rule: "typescript/dot-notation"
-category: "样式"
+category: "Style"
 version: "1.49.0"
 default: false
 type_aware: true
-fix: "none"
+fix: "conditional_fix"
 upstream: "https://typescript-eslint.io/rules/dot-notation/"
 ---
 

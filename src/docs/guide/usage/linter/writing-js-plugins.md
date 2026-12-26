@@ -1,5 +1,6 @@
 ---
 title: "编写 JS 插件 | Oxlint"
+description: 用兼容 ESLint 的 API 或更快的替代 API 编写自定义 Oxlint 规则。
 outline: deep
 ---
 
@@ -204,6 +205,8 @@ const rule = {
 };
 ```
 
+<a id="before-hook"></a>
+
 ### `before` 钩子
 
 `before` 钩子会在 AST 被访问之前运行。
@@ -242,7 +245,7 @@ const rule = {
 
 如果 `before` 钩子返回 `false` 以跳过对该文件运行规则，那么 `after` 钩子也会被跳过。
 
-与 `before` 钩子一样，不能保证 `after` 钩子会在每个文件上都运行（见 [上文](#when-before-hook-runs)）。
+与 [`before`](#before-hook) 一样，`after` 也不一定会对每个文件运行。
 
 ## 为什么替代 API 更快？
 

@@ -266,7 +266,8 @@ JS 插件，允许在 Oxlint 中使用 ESLint 插件。
 TypeScript 插件文件在以下环境中受支持：
 
 - Deno 和 Bun：原生支持 TypeScript 文件。
-- Node.js >=22.18.0 和 Node.js ^20.19.0：原生支持 TypeScript 文件，默认启用内置的类型剥离功能。
+- Node.js >=22.18.0: TypeScript files are supported natively with built-in
+  type-stripping enabled by default.
 
 对于较旧版本的 Node.js，不支持 TypeScript 插件。请使用 JavaScript 插件或升级你的 Node 版本。
 
@@ -391,7 +392,7 @@ Oxlint 配置选项。
 
 类型：`boolean`
 
-启用实验性类型检查（包括 TypeScript 编译器诊断）。
+Enable type checking (includes TypeScript compiler diagnostics).
 
 等同于在 CLI 上传递 `--type-check`。
 
@@ -421,9 +422,7 @@ Oxlint 配置选项。
 
 匹配这些模式的文件不会被全局忽略；此覆盖配置只是不适用于这些文件。
 
-## 示例
-
-`[ "*.generated.ts", "fixtures/**" ]`
+Example: `[ "*.generated.ts", "fixtures/**" ]`
 
 一组 glob 模式。  
 模式会根据相对于配置文件所在目录的路径进行匹配。
@@ -434,9 +433,7 @@ Oxlint 配置选项。
 
 要覆盖的一组 glob 模式。
 
-## 示例
-
-`[ "*.test.ts", "*.spec.ts" ]`
+Example: `[ "*.test.ts", "*.spec.ts" ]`
 
 一组 glob 模式。  
 模式会与相对于配置文件目录的路径进行匹配。
@@ -605,6 +602,7 @@ Oxlint 配置选项。
 默认值：`null`
 
 Jest 版本——接受数字（`29`）或 semver 字符串（`"29.1.0"` 或 `"v29.1.0"`），只保存主版本号。
+
 ::: warning
 使用此配置将覆盖已设置的 `no-deprecated-functions` 配置集。
 :::

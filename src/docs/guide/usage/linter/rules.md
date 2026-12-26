@@ -1,22 +1,8 @@
 ---
 title: "规则 | Oxlint"
+description: Oxlint 的所有规则，以及各规则所属插件、类别、默认启用状态和是否支持修复。
 editLink: false
 ---
-
-<script setup>
-import rules from '@data/rules.json' with { type: 'json' };
-
-const hasFix = (fix) => {
-  if (fix === "none" || fix === "pending") {
-    return false;
-  }
-  return true;
-}
-
-const rulesCount = rules.length;
-const defaultCount = rules.filter((r) => r.default).length;
-const fixableCount = rules.filter((r) => hasFix(r.fix)).length;
-</script>
 
 # 规则
 

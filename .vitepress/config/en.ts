@@ -23,6 +23,7 @@ export const enConfig = defineLocaleConfig("root", {
           { text: "压缩器", link: "/docs/guide/usage/minifier" },
           { text: "模块解析器", link: "/docs/guide/usage/resolver" },
           { text: "TypeScript 运行器", link: "/docs/guide/usage/oxc-node" },
+          { text: "类型检查器", link: "/docs/guide/usage/typechecker" },
         ],
       },
       { text: "参与贡献", link: "/docs/contribute/introduction" },
@@ -167,6 +168,10 @@ export const enConfig = defineLocaleConfig("root", {
                   text: "嵌入式格式化",
                   link: "/docs/guide/usage/formatter/embedded-formatting",
                 },
+                {
+                  text: "超越 Prettier",
+                  link: "/docs/guide/usage/formatter/beyond-prettier",
+                },
               ],
             },
             {
@@ -285,6 +290,12 @@ export const enConfig = defineLocaleConfig("root", {
           collapsed: true,
           link: "/docs/guide/usage/oxc-node",
           items: [{ text: "Overview", link: "/docs/guide/usage/oxc-node" }],
+        },
+        {
+          text: "类型检查器",
+          collapsed: true,
+          link: "/docs/guide/usage/typechecker",
+          items: [{ text: "概览", link: "/docs/guide/usage/typechecker" }],
         },
         {
           text: "资源",

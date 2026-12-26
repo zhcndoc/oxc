@@ -7,6 +7,10 @@ description: 安装 Oxfmt 并了解常见工作流。
 
 推荐的设置和常见工作流。
 
+::: tip Vite+ 用户
+Vite+ 已内置 Oxfmt，无需单独安装。有关设置和用法，请参阅 [Vite+ 文档](https://viteplus.dev/guide/fmt)。
+:::
+
 ## 安装
 
 将 `oxfmt` 安装为开发依赖：

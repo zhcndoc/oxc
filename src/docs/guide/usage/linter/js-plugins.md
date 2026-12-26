@@ -1,5 +1,6 @@
 ---
 title: "JS Plugins | Oxlint"
+description: 在 Oxlint 中使用 npm 上或你自己用 JS 编写的 ESLint 兼容插件。
 outline: deep
 ---
 

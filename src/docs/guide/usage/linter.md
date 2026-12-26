@@ -1,5 +1,6 @@
 ---
 title: Oxlint
+description: 面向 JavaScript 和 TypeScript 的高性能代码检查工具，兼容 ESLint 规则和插件，支持类型感知检查及快速的 CI 检查。
 outline: deep
 badges:
   - src: https://img.shields.io/npm/dw/oxlint
@@ -57,9 +58,9 @@ Oxlint 开箱即用。默认情况下，它优先考虑高信号的正确性检�
 
 ## 类型感知代码检查
 
-Oxlint 利用 TypeScript 编译器的原生 Go 移植版本（[tsgo](https://github.com/microsoft/typescript-go)，即 TypeScript 7），提供完整的 TypeScript 兼容性，以及您期望从 TypeScript 本身获得的相同类型系统行为。
+Oxlint 为类型感知检查提供两个后端。`tsgolint` 使用 [TypeScript 7.0 的 Go 实现](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)，[`tsrs`](/docs/guide/usage/typechecker) 使用基于 TypeScript 7.1 的 Rust 移植版。有关 Rust 移植版的更多信息，请参阅 [VoidZero 的 tsrs 介绍](https://voidzero.dev/posts/whats-new-oct-2026)。
 
-这使得需要类型信息的关键检查成为可能，例如检测未处理的 Promise。
+两个后端都使用 TypeScript 类型系统运行检查，例如检测未处理的 Promise。
 
 相比之下，[Biome 的方法](https://biomejs.dev/blog/biome-v2) 是实现自己的类型推断，而不是依赖 TypeScript 编译器；他们指出，其覆盖率仍在不断提高。
 

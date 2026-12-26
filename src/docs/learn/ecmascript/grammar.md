@@ -270,31 +270,18 @@ a = let[0];
 
 ## For-in / For-of 和 [In] 上下文
 
-如果我们查看 `#prod-ForInOfStatement` 中 `for-in` 和 `for-of` 的语法，
-要理解如何解析它们会立即令人困惑。
+[`ForInOfStatement` 语法](https://tc39.es/ecma262/#prod-ForInOfStatement) 将 `[+In]` 传给循环分隔符 `in` 或 `of` 之后的表达式。这使得右侧 **可以使用** 关系运算符 `in`：
 
-我们理解的两个主要障碍是 `[lookahead ≠ let]` 部分和 `[+In]` 部分。
-
-如果我们已经解析到 `for (let`，我们需要检查窥视的标记是：
-
-- 不是 `in` 以禁止 `for (let in)`
-- 是 `{`、`[` 或标识符以允许 `for (let {} = foo)`、`for (let [] = foo)` 和 `for (let bar = foo)`
-
-一旦到达 `of` 或 `in` 关键字，就需要使用正确的 `[+In]` 上下文传递右侧表达式，以禁止
-`#prod-RelationalExpression` 中的两个 `in` 表达式：
-
-```
-RelationalExpression[In, Yield, Await] :
-    [+In] RelationalExpression[+In, ?Yield, ?Await] in ShiftExpression[?Yield, ?Await]
-    [+In] PrivateIdentifier in ShiftExpression[?Yield, ?Await]
-
-注意 2：[In] 语法参数是必需的，以避免将关系表达式中的 in 运算符与 for 语句中的 in 运算符混淆。
+```javascript
+for (const key in "enabled" in flags ? enabled : disabled) {
+}
+for (const value of "enabled" in flags ? enabled : disabled) {
+}
 ```
 
-这是 `[In]` 上下文在整个规范中的唯一应用。
+相比之下，[三段式 `for` 循环](https://tc39.es/ecma262/#prod-ForStatement) 使用 `[~In]` 解析其初始化器。这样防止其中未加括号的 `in` 被解析为关系运算符，因为这个位置需要用它分隔循环。添加括号后可使用 `in`，因此 `for (let found = ("key" in obj); ; ) { break; }` 有效，但去掉 `"key" in obj` 周围的括号会导致语法错误。
 
-另外需要注意的是，语法 `[lookahead ∉ { let, async of }]` 禁止 `for (async of ...)`，
-需要明确防范。
+`let` 的向前查看是独立规则。`for (let key in obj) {}` 声明 `key`，而 `for (let in obj) {}` 则赋值给名为 `let` 的标识符，仅在非严格模式下有效。`for-of` 的向前查看会拒绝 `for (let of values) {}` 和 `for (async of values) {}`。
 
 ---
 
@@ -328,6 +315,8 @@ function foo() {
   function bar() {}
 }
 ```
+
+---
 
 ## 语法上下文
 

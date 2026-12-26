@@ -1,11 +1,20 @@
 ---
 title: "类型感知 lint 稳定版"
+date: 2026-07-22
 outline: deep
 authors:
   - cameron
 ---
 
 <AppBlogPostHeader />
+
+<Alert type="info">
+
+Oxlint 现在也支持将 `tsrs` 用作类型感知检查的后端。有关如何用它代替 `tsgolint`，请参阅 [当前配置指南](/docs/guide/usage/linter/type-aware#installation)。
+
+</Alert>
+
+<br>
 
 今天，我们发布了 [tsgolint](https://github.com/oxc-project/tsgolint) v7，它是 Oxlint 背后的类型感知 lint 引擎。
 
@@ -134,11 +143,11 @@ eslint/no-caller                                                 0.253      0.1%
 在我们[最近一次基准测试](https://github.com/oxc-project/tsgolint/pull/1102)中，在四个大型 TypeScript 代码库上，tsgolint 比使用 typescript-eslint 的 ESLint 快 12 到 18 倍：
 
 | 代码库                                                        | ESLint + typescript-eslint | tsgolint | 加速比 |
-| ------------------------------------------------------------- | -------------------------- | -------- | ------ |
-| [microsoft/vscode](https://github.com/microsoft/vscode)       | 83.2s                      | 6.96s    | 12x    |
-| [microsoft/typescript](https://github.com/microsoft/typescript) | 27.2s                      | 1.94s    | 14x    |
-| [typeorm/typeorm](https://github.com/typeorm/typeorm)         | 13.2s                      | 0.75s    | 18x    |
-| [vuejs/core](https://github.com/vuejs/core)                   | 12.3s                      | 0.95s    | 13x    |
+| --------------------------------------------------------------- | -------------------------- | -------- | ------- |
+| [microsoft/vscode](https://github.com/microsoft/vscode)         | 83.2s                      | 6.96s    | 12x     |
+| [microsoft/typescript](https://github.com/microsoft/typescript) | 27.2s                      | 1.94s    | 14x     |
+| [typeorm/typeorm](https://github.com/typeorm/typeorm)           | 13.2s                      | 0.75s    | 18x     |
+| [vuejs/core](https://github.com/vuejs/core)                     | 12.3s                      | 0.95s    | 13x     |
 
 这些结果是在配备 12 个核心的 Apple M4 Pro 上测得的。两个代码检查器使用了相同的兼容 TypeScript 7 的项目配置；完整的方法和结果请参见[基准测试套件](https://github.com/oxc-project/tsgolint/tree/main/benchmarks)。
 

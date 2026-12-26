@@ -4,6 +4,7 @@ import { h } from "vue";
 import OxcTheme from "@voidzero-dev/vitepress-theme/src/oxc";
 import AppBlogPostHeader from "./components/AppBlogPostHeader.vue";
 import AppBlogList from "./components/AppBlogList.vue";
+import AgentPrompt from "./components/AgentPrompt.vue";
 import RulesTable from "./components/RulesTable.vue";
 import RuleHeader from "./components/RuleHeader.vue";
 import RuleReferences from "./components/RuleReferences.vue";
@@ -34,6 +35,7 @@ export default {
     app.component("CompatibilityMatrix", CompatibilityMatrix);
     app.component("AppBlogPostHeader", AppBlogPostHeader);
     app.component("AppBlogList", AppBlogList);
+    app.component("AgentPrompt", AgentPrompt);
     app.component("RulesTable", RulesTable);
     app.component("RuleHeader", RuleHeader);
     app.component("RuleReferences", RuleReferences);

@@ -5,7 +5,7 @@ category: "Style"
 version: "0.2.14"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "fixable_suggestion"
 upstream: "https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-to-be.md"
 ---
 
@@ -25,13 +25,10 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 为什么这不好？
 
-当断言诸如数字和字符串之类的原始字面量时，
-各种相等性匹配器的行为都相同，但在代码中的表达略有不同。
-
-此规则建议在这些情况下使用 `toBe` 匹配器，因为
-它能形成最符合语法习惯的句子。对于 `null`、
-`undefined` 和 `NaN`，此规则建议使用它们各自特定的 `toBe`
-匹配器，因为它们也能提供更好的错误信息。
+This rule recommends using the `toBe` matcher for primitive literals, as
+it forms the most grammatically natural sentence. For `null`,
+`undefined`, and `NaN` this rule recommends using their specific `toBe`
+matchers, as they give better error messages as well.
 
 ### 示例
 

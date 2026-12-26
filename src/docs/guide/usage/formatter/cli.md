@@ -1,5 +1,6 @@
 ---
 title: "命令行界面 | Oxfmt"
+description: Oxfmt 的所有命令行标志和选项。
 editLink: false
 ---
 

@@ -57,7 +57,7 @@ const result = await transform("lib.ts", sourceCode, {
 
 ## 装饰器
 
-Oxc transformer 支持转换旧版装饰器。这在 TypeScript 中称为实验性装饰器。
+Oxc 转换器支持转换旧版装饰器，在 TypeScript 中称为实验性装饰器。有关标准装饰器，请参阅 [语法降级转换](./lowering#decorators)。
 
 如果你在 tsconfig 中使用 [`experimentalDecorators`](https://www.typescriptlang.org/tsconfig/#experimentalDecorators) 选项，可以使用 `decorator.legacy` 选项。
 如果你在 tsconfig 中使用 [`emitDecoratorMetadata`](https://www.typescriptlang.org/tsconfig/#emitDecoratorMetadata) 选项，可以使用 `decorator.emitDecoratorMetadata` 选项。

@@ -43,6 +43,7 @@ Oxc 包括终端用户工具和可复用的编译器构建块：
 
 - [Oxlint](/docs/guide/usage/linter) 是最快的 JavaScript 和 TypeScript 代码检查工具。它致力于兼容 ESLint 生态系统。
 - [Oxfmt](/docs/guide/usage/formatter) 是最快的代码格式化工具。它致力于提供与 Prettier 兼容的格式化功能。
+- [类型检查器](/docs/guide/usage/typechecker)（`tsrs`）是 TypeScript 7.1 编译器和语言服务器的 Rust 移植版。
 - [Parser](/docs/guide/usage/parser) 是最快的 JavaScript 和 TypeScript 解析器，并为工具链提供 AST。
 - [Transformer](/docs/guide/usage/transformer) 提供最快的 TypeScript、JSX 和现代 JavaScript 转换功能。
 - [Minifier](/docs/guide/usage/minifier) 是用于生产环境输出的最快压缩器。

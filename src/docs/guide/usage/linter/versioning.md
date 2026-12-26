@@ -1,5 +1,6 @@
 ---
 title: "版本控制策略 | Oxlint"
+description: Oxlint 将哪些变动视为破坏性变更，以及如何安全升级。
 editLink: false
 ---
 

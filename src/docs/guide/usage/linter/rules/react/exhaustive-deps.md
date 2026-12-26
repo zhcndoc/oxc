@@ -1,11 +1,11 @@
 ---
 title: "react/exhaustive-deps | Oxlint"
 rule: "react/exhaustive-deps"
-category: "正确性"
+category: "Correctness"
 version: "0.12.0"
 default: false
 type_aware: false
-fix: "fixable_dangerous_fix_or_suggestion"
+fix: "fixable_dangerous_suggestion"
 upstream: "https://github.com/facebook/react/blob/main/packages/eslint-plugin-react-hooks/README.md"
 ---
 

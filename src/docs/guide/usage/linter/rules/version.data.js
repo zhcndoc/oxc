@@ -1,5 +1,5 @@
 export default {
   load() {
-    return "7a260f8a791a8d09764ed8ea22d6f20e344404a4";
+    return "7e4e4d9501abcad40f5d2170ab21c33d63230ad9";
   },
 };

@@ -1,10 +1,12 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HeadConfig } from "vitepress";
-import type { MarkdownEnv, UserConfig } from "vitepress";
+import type { DefaultTheme, MarkdownEnv, UserConfig } from "vitepress";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
-import { ruleHowToUseMdPlugin } from "../plugins/ruleHowToUse";
+import { rulePagePlugin } from "../plugins/rulePage";
+import { rulesLlmTablePlugin } from "../plugins/rulesLlmTable";
 import llmstxt from "vitepress-plugin-llms";
+import { enConfig } from "./en";
 import BLOG_SIDEBAR from "../sidebar.blog.json" with { type: "json" };
 
 type AsyncMarkdownRenderer = {
@@ -111,6 +113,14 @@ export const sharedConfig = {
     }
 
     pageData.frontmatter.head.push(["meta", { property: "og:url", content: url }]);
+
+    const { date } = pageData.frontmatter;
+    if (date && pageData.relativePath.startsWith("blog/")) {
+      pageData.frontmatter.head.push(
+        ["meta", { property: "og:type", content: "article" }],
+        ["meta", { property: "article:published_time", content: new Date(date).toISOString() }],
+      );
+    }
   },
   themeConfig: {
     variant: "oxc",
@@ -216,6 +226,7 @@ export const sharedConfig = {
             { text: "压缩器", link: "/docs/guide/usage/minifier" },
             { text: "模块解析器", link: "/docs/guide/usage/resolver" },
             { text: "TypeScript 运行器", link: "/docs/guide/usage/oxc-node" },
+            { text: "类型检查器", link: "/docs/guide/usage/typechecker" },
           ],
         },
         {
@@ -244,7 +255,6 @@ export const sharedConfig = {
   },
   markdown: {
     config(md) {
-      md.use(ruleHowToUseMdPlugin);
       md.use(groupIconMdPlugin);
     },
   },
@@ -256,7 +266,23 @@ export const sharedConfig = {
     optimizeDeps: {
       exclude: ["@docsearch/css"],
     },
-    plugins: [groupIconVitePlugin(), llmstxt()],
+    plugins: [
+      groupIconVitePlugin(),
+      rulesLlmTablePlugin(),
+      rulePagePlugin(),
+      llmstxt({
+        // Sidebar lives in the locale config, which the plugin does not read
+        sidebar: enConfig.root.themeConfig?.sidebar as DefaultTheme.Sidebar,
+        description: enConfig.root.description,
+        details:
+          "每条 Oxlint 规则的文档位于 `/docs/guide/usage/linter/rules/{plugin}/{rule}.md`。例如，`eslint/no-debugger` 的文档位于 `/docs/guide/usage/linter/rules/eslint/no-debugger.md`。`{plugin}` 中的 `-` 会替换为 `_`（例如 `jsx_a11y`）。",
+        ignoreFilesPerOutput: {
+          // Rule pages are reachable by the URL pattern in `details`,
+          // and `generated-*.md` are only partials included by other pages
+          llmsTxt: ["docs/guide/usage/linter/rules/**", "**/generated-*.md"],
+        },
+      }),
+    ],
     resolve: {
       alias: [
         {

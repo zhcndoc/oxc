@@ -12,11 +12,18 @@ editLink: false
 
 赞助让我们能够持续改进 JavaScript 和 Rust 生态系统，同时避免过度劳累。
 
-我们在 OpenCollective 上收到的所有赞助款，都会支付给不属于 [VoidZero](https://voidzero.dev) 的核心团队成员。
-
 作为赞助者，你的头像会显示在所有 [oxc-project 仓库](https://github.com/oxc-project) 以及本网站的[首页](/)上。
 
 如果我们的工作改善了你的开发体验、CI 流水线、构建速度或学习过程，请考虑赞助我们。这份支持比你想象的更有帮助，也让我们保持动力。
+
+## 回馈贡献者 {#paying-back-to-contributors}
+
+我们在 OpenCollective 上收到的所有赞助款，都会支付给不属于 [VoidZero](https://voidzero.dev) 的核心团队成员。
+
+### 资格规则 {#eligibility-rules}
+
+- 每小时 40 美元。
+- 每月上限为 4000 美元。
 
 ## 当前赞助商
 

@@ -54,6 +54,15 @@ default: `true`
 
 设置为 `true` 时，会标记对内置全局变量的重复声明（例如，`let Object = 1;`）。
 
+### ignoreDeclarationMerge
+
+type: `boolean`
+
+default: `true`
+
+When `true`, automatically merged declarations like namespace, class, etc. will be
+ignored when checking for redeclarations.
+
 ## 如何使用
 
 <RuleHowToUse />

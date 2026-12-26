@@ -58,7 +58,8 @@ type: `boolean`
 
 default: `false`
 
-设置为 `true` 时，要求 catch 子句始终带有参数。
+When set to `true`, requires catch clauses that throw a new error to have a
+caught error parameter, so the caught error is not discarded when re-throwing.
 
 ## 如何使用
 

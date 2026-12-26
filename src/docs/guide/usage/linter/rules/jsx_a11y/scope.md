@@ -1,11 +1,11 @@
 ---
 title: "jsx-a11y/scope | Oxlint"
 rule: "jsx-a11y/scope"
-category: "正确性"
+category: "Correctness"
 version: "0.0.19"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "fixable_suggestion"
 upstream: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/main/docs/rules/scope.md"
 ---
 

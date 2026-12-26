@@ -8,7 +8,7 @@
 
 1. **[React 编译器](./transformer/react-compiler)** — 最先运行，基于原始源代码。
 2. **[TypeScript](./transformer/typescript)** — 类型剥离。
-3. **[装饰器](./transformer/typescript#decorators)**。
+3. **[装饰器](./transformer/lowering#decorators)** —— 标准装饰器，或通过 `decorator.legacy` 使用 [旧版装饰器](./transformer/typescript#decorators)。
 4. **[插件](./transformer/plugins)** — 例如 styled-components。
 5. **[React Refresh](./transformer/jsx#react-refresh)** — 组件插桩，在 JSX 转换之前运行。
 6. **[JSX](./transformer/jsx)** — 将 JSX 转换为 JavaScript。
@@ -69,7 +69,7 @@ Rust 使用示例可[在此处](https://github.com/oxc-project/oxc/blob/main/cra
 
 ### [`oxc-transform-react`](https://npmx.dev/package/oxc-transform-react)
 
-面向 React 的转换流水线，结合了实验性的 React Compiler、TypeScript 语法移除、JSX 转换和 React Fast Refresh。
+面向 React 的转换流水线，结合 React Compiler、TypeScript 语法移除、JSX 转换和 React Fast Refresh。
 
 ### [`oxc-transform-relay`](https://npmx.dev/oxc-transform-relay)
 

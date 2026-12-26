@@ -12,7 +12,7 @@ search: false
   Oxlint 配置文件
 
 * `.json` 和 `.jsonc` 配置文件在所有运行时都支持
-* JavaScript/TypeScript 配置文件是实验性的，需要通过 Node.js 运行
+* JavaScript/TypeScript config files require running Oxlint via Node.js
 * 你可以在配置文件中使用注释。
 * 尝试兼容 ESLint v8 的格式
 
@@ -91,6 +91,8 @@ search: false
 - **`    --fix-dangerously`** &mdash;
   应用危险的修复和建议。
 
+<a id="ignore-files"></a>
+
 ## 忽略文件
 
 - **`    --ignore-path`**=_`PATH`_ &mdash;
@@ -101,7 +103,12 @@ search: false
   支持的语法与 `.eslintignore` 和 `.gitignore` 文件相同。你应该引用你的模式以避免 shell 对 glob 模式的解释。
 
 - **`    --no-ignore`** &mdash;
-  禁用从 `.eslintignore` 文件、**`--ignore-path`** 标志和 **`--ignore-pattern`** 标志排除文件。
+  Disable ignore sources; without a value, disables `all`. Takes an optional comma-separated list of kinds attached with `=`, e.g. `--no-ignore=vcs,config`:
+
+* `vcs` - `.gitignore` files and `.git/info/exclude`
+* `cli` - `.eslintignore` files, `--ignore-path` and `--ignore-pattern` flags (those flags are ignored even when passed)
+* `config` - `ignorePatterns` in config files
+* `all` - all of the above
 
 ## 处理警告
 
@@ -156,7 +163,7 @@ search: false
 - **`    --type-aware`** &mdash;
   启用需要类型信息的规则
 - **`    --type-check`** &mdash;
-  启用实验性类型检查（包括 TypeScript 编译器诊断）
+  Enable type checking (includes TypeScript compiler diagnostics)
 - **`-h`**, **`--help`** &mdash;
   打印帮助信息
 - **`-V`**, **`--version`** &mdash;

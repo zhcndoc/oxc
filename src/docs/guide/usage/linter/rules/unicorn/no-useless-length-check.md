@@ -1,11 +1,11 @@
 ---
 title: "unicorn/no-useless-length-check | Oxlint"
 rule: "unicorn/no-useless-length-check"
-category: "正确性"
+category: "Correctness"
 version: "0.0.19"
 default: true
 type_aware: false
-fix: "pending"
+fix: "conditional_fix"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-length-check.md"
 ---
 
@@ -20,12 +20,13 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 它的作用
 
-它会检查逻辑表达式中是否存在不必要的数组长度检查。
+It checks for an unnecessary array length check in a logical expression or before a `for...of` loop.
 
 情况包括：
 
-- `array.length === 0 || array.every(Boolean)`（如果数组有元素，`array.every` 返回 `true`）
+- `array.length === 0 || array.every(Boolean)` (`array.every` returns `true` if array is empty)
 - `array.length > 0 && array.some(Boolean)`（如果数组为空，`array.some` 返回 `false`）
+- `if (array.length > 0) { for (const x of array) {} }` (`for...of` skips empty arrays)
 
 ### 为什么这不好？
 
@@ -37,7 +38,12 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ```javascript
 if (array.length === 0 || array.every(Boolean)) {
-  // 执行一些操作！
+  // do something!
+}
+if (array.length > 0) {
+  for (const x of array) {
+    use(x);
+  }
 }
 ```
 
@@ -45,7 +51,10 @@ if (array.length === 0 || array.every(Boolean)) {
 
 ```javascript
 if (array.every(Boolean)) {
-  // 执行一些操作！
+  // do something!
+}
+for (const x of array) {
+  use(x);
 }
 ```
 

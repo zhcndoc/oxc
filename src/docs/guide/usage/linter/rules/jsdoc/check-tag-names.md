@@ -1,7 +1,7 @@
 ---
 title: "jsdoc/check-tag-names | Oxlint"
 rule: "jsdoc/check-tag-names"
-category: "正确性"
+category: "Correctness"
 version: "0.3.2"
 default: false
 type_aware: false
@@ -72,7 +72,6 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
   }
 }
 ```
-
 :::
 
 在上述配置下，添加 `customTagName` 标签时，此规则的正确代码示例如下：

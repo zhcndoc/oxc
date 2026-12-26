@@ -5,7 +5,7 @@ category: "Style"
 version: "1.57.0"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "fixable_suggestion"
 upstream: "https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-strict-boolean-matchers.md"
 ---
 
@@ -20,12 +20,14 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 作用
 
-强制使用 `toBe(true)` 和 `toBe(false)`，而不是会将类型强制转换为布尔值的匹配器。
+This rule warns when `toBeTruthy()` or `toBeFalsy()` is used with `expect` or `expectTypeOf`.
+With `--fix-suggestions`, it will be replaced with `toBe(true)` or `toBe(false)`.
 
 ### 为什么这不好？
 
-Truthy/falsy 匹配器会将值强制转换为布尔值，并可能掩盖类型错误。
-严格的布尔断言能明确表达意图，并避免意外的类型转换。
+Truthy/falsy matchers coerce values to boolean and can hide type mistakes.
+Strict boolean assertions make intent explicit and avoid accidental coercion.
+The replacement is a suggestion because it changes which values pass the assertion.
 
 ### 示例
 

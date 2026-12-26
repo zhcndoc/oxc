@@ -1,11 +1,11 @@
 ---
 title: "eslint/valid-typeof | Oxlint"
 rule: "eslint/valid-typeof"
-category: "正确性"
+category: "Correctness"
 version: "0.0.3"
 default: true
 type_aware: false
-fix: "conditional_fix"
+fix: "conditional_suggestion"
 upstream: "https://eslint.org/docs/latest/rules/valid-typeof"
 ---
 
@@ -34,8 +34,8 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 ```js
 typeof foo === "strnig";
 typeof foo == "undefimed";
-typeof bar != "nunber"; // spellchecker:disable-line
-typeof bar !== "fucntion"; // spellchecker:disable-line
+typeof bar != "nunber";
+typeof bar !== "fucntion";
 ```
 
 以下是此规则的**正确**代码示例：

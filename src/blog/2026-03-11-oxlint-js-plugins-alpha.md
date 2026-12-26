@@ -1,5 +1,6 @@
 ---
 title: Oxlint JS 插件 Alpha
+date: 2026-03-11
 outline: deep
 authors:
   - overlookmotel
@@ -34,13 +35,13 @@ Oxlint 已经用 Rust 实现了超过 650 条流行的 lint 规则，以原生�
 Oxlint JS 插件支持针对 ESLint 本身的完整测试套件进行了测试，也针对广泛的 ESLint 插件进行了测试，包括：
 
 | 插件                                                                                               | 测试数 |  通过率 |
-| -------------------------------------------------------------------------------------------------- | -----: | ------: |
+| ------------------------------------------------------------------------------------------------------- | -----: | --------: |
 | ESLint 内置规则                                                                                    | 33,006 |    100% |
 | [React hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks)（包括 React Compiler 规则） |  5,007 |    100% |
-| [ESLint Stylistic](https://eslint.style/)                                                          | 18,310 |  99.99% |
-| [Testing Library](https://www.npmjs.com/package/eslint-plugin-testing-library)                     | 17,016 |    100% |
-| [SonarJS](https://www.npmjs.com/package/eslint-plugin-sonarjs)                                     |  3,951 | 99.6%\* |
-| [e18e](https://www.npmjs.com/package/@e18e/eslint-plugin)                                          |    474 |  100%\* |
+| [ESLint Stylistic](https://eslint.style/)                                                               | 18,310 |    99.99% |
+| [Testing Library](https://www.npmjs.com/package/eslint-plugin-testing-library)                          | 17,016 |      100% |
+| [SonarJS](https://www.npmjs.com/package/eslint-plugin-sonarjs)                                          |  3,951 |   99.6%\* |
+| [e18e](https://www.npmjs.com/package/@e18e/eslint-plugin)                                               |    474 |    100%\* |
 
 <small>\* 不包括类型感知规则</small>
 
@@ -157,7 +158,7 @@ Oxlint 还原生实现了来自 [eslint-plugin-jsdoc](https://www.npmjs.com/pack
 作为一个基准测试，我们将 Node.js 的仓库从 ESLint 迁移到了 Oxlint。Node.js 是一个大型项目，利用了许多自定义 lint 规则，以及几个重量级的 ESLint 插件（总共 98 条 JS lint 规则）。
 
 | Linter | 时间       | 加速比 |
-| ------ | ---------- | ------ |
+| ------ | -------------------- | -------- |
 | ESLint | 1 分 43 秒 |        |
 | Oxlint | 21 秒      | 4.8 倍 |
 

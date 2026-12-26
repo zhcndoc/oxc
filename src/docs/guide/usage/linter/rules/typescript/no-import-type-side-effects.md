@@ -1,11 +1,11 @@
 ---
 title: "typescript/no-import-type-side-effects | Oxlint"
 rule: "typescript/no-import-type-side-effects"
-category: "限制"
+category: "Restriction"
 version: "0.5.0"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "fixable_suggestion"
 upstream: "https://typescript-eslint.io/rules/no-import-type-side-effects/"
 ---
 

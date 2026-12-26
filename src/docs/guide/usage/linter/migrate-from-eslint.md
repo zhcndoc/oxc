@@ -1,5 +1,6 @@
 ---
 title: "从 ESLint 迁移 | Oxlint"
+description: 从 ESLint 的扁平配置或旧版配置迁移到 Oxlint，或同时运行两者。
 ---
 
 # 从 ESLint 迁移
@@ -75,7 +76,7 @@ npx @oxlint/migrate --type-aware
 
 这确保生成的 Oxlint 配置包含类型感知规则。
 
-请注意，类型感知 linting 需要 [oxlint-tsgolint](https://github.com/oxc-project/tsgolint)，并且基于 TypeScript 原生重写（即 TypeScript 7），但应该可以在大多数 TypeScript 项目中采用，而无需太多升级工作。
+类型感知检查需要 `tsrs` 或 `oxlint-tsgolint`。请参阅 [安装指南](/docs/guide/usage/linter/type-aware#installation) 选择后端。
 
 有关 Oxlint 类型感知支持的更多信息，请参阅 [类型感知 Linting 页面](/docs/guide/usage/linter/type-aware)。
 

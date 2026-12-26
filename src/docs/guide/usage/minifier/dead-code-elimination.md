@@ -1,8 +1,8 @@
 # Dead Code Elimination
 
-Oxc minifier supports eliminating dead code. For example, it removes the statements inside a `if (false)` block and the unused private class fields.
+Oxc 压缩器支持消除死代码。例如，它会移除 `if (false)` 块内的语句及未使用的私有类字段。
 
-This feature is always enabled, but you can remove more code by enabling some options.
+默认启用死代码消除。设置 `compress: false` 可将其关闭。
 
 ::: tip Useful features in the transformer
 
@@ -12,7 +12,7 @@ Other than the options below, you can also use [the `define` feature in the tran
 
 ## Drop Console
 
-You can remove all `console.*` calls by enabling the `dropConsole` option. This option behaves similar to [Terser](https://terser.org/)'s `drop_console` option and [esbuild's `drop: ['console']` option](https://esbuild.github.io/api/#drop).
+`dropConsole` 会移除 `console.log(...)` 之类的直接调用，即使 `console` 是局部绑定。它不会移除可选链调用。
 
 ```js
 // input
@@ -36,7 +36,7 @@ const result = await minify("lib.js", code, {
 
 ::: warning The whole call expression is removed
 
-Note that this option removes the whole call expression including the arguments. This is intentional because removing the evaluation of call arguments is useful for improving the runtime performance if those are expensive to compute. However, if any of those arguments have side effects, this transformation will change the behavior of your code. If you want to keep the arguments, you can use [`compress.treeshake.manualPureFunctions: ['console']`](#define-pure-functions) option.
+移除调用也会移除其参数及其副作用。要在结果未使用时保留参数的副作用，请改用 [`compress.treeshake.manualPureFunctions: ['console']`](#define-pure-functions)。
 
 :::
 
@@ -88,58 +88,39 @@ const result = await minify("lib.js", code, {
 
 ## Unused Declarations
 
-All unused function / class / variable declarations are removed by default. You can keep them by using the `unused` option.
+设置 `compress.unused: false` 可保留未使用的声明。`"keep_assign"` 设置仍会移除未使用的声明，但将简单赋值计为一次使用。
 
 ```js
-// input
-{
-  function foo() {}
-}
-
-// output
-```
-
-```js
-// Example
 import { minify } from "oxc-minify";
 
-const result = await minify("lib.js", code, {
-  compress: {
-    unused: true, // or "keep_assign"
-  },
+const code = "function unused() {}";
+
+const defaults = await minify("lib.mjs", code);
+console.log(defaults.code); // ""
+
+const kept = await minify("lib.mjs", code, {
+  compress: { unused: false },
+  mangle: false,
 });
+console.log(kept.code); // "function unused(){}"
 ```
 
 ## Keep `name` Property Values
 
-By default, Oxc minifier assumes that your code does not rely on the `name` property of functions / classes. This is because the `name` property is inferred from the function / class name or the variable name and keeping the original name would prevent reducing the output size.
-
-To keep the `name` property values, you can use the `keepNames` option.
+压缩可能删除函数名和类名，名称缩短也可能重命名它们。可配置 `compress.keepNames` 和 [`mangle.keepNames`](./mangling#keep-name-property-values) 来保留这些名字。
 
 ```js
-// input
-var bar = function foo() {};
-
-// output
-var bar = function foo() {};
-```
-
-```js
-// Example
 import { minify } from "oxc-minify";
 
-const result = await minify("lib.js", code, {
+const code = "export const bar = function foo() {};";
+const result = await minify("lib.mjs", code, {
   compress: {
-    keepNames: true, // shorthand of { function: true, class: true }
+    keepNames: { function: true, class: true },
   },
+  mangle: { keepNames: true },
 });
+console.log(result.code); // "export const bar=function foo(){};"
 ```
-
-::: tip `mangle.keepNames` option
-
-If you are using the mangling feature, you may also want to enable [the `mangle.keepNames` option](./mangling#keep-name-property-values).
-
-:::
 
 ## Controlling Side Effect Detection
 
@@ -249,30 +230,27 @@ foo.bar;
 
 By default, Oxc minifier assumes that global variable accesses have side effects. This is because accessing a non-existent global variable throws an error. Also there's a case where a global variable is a getter and the getter might have a side effect. You can tell Oxc minifier to ignore those possibilities by setting `compress.treeshake.unknownGlobalSideEffects` option to `false`. This feature is similar to [Rollup's `treeshake.unknownGlobalSideEffects` option](https://rollupjs.org/configuration-options/#treeshake-unknownglobalsideeffects).
 
-```js
+```js [lib.mjs]
 // input
 const jQuery = $;
 
-// output (with `compress.treeshake.propertyReadSideEffects: false`)
+// output (with `compress.treeshake.unknownGlobalSideEffects: false`)
 ```
 
 ### Ignoring Invalid Import Statement Side Effects
 
-By default, Oxc minifier assumes that import statements don't have side effects. Import statements have side effects in the following cases:
-
-- the import cannot be resolved
-- the import name is not exported from the imported module
-
-If these side effects need to be preserved, you can tell Oxc minifier to preserve them by setting `compress.treeshake.invalidImportSideEffects` option to `true`.
+默认情况下，Oxc 可从普通导入中去除未使用的说明符。如果一个说明符都不剩，则只保留副作用导入。这样可以消除缺少导出的错误，但仍会报告模块解析错误。设置 `compress.treeshake.invalidImportSideEffects: true` 可保留这些说明符。
 
 ```js
-// input
-import { existing } from "cannot-be-resolved";
-import { missing } from "somewhere";
+// input (assume ./dependency.js exists but does not export `missing`)
+import { missing } from "./dependency.js";
+import { unused } from "missing-package";
 
-// output (with `compress.treeshake.invalidImportSideEffects: true`)
-import { existing } from "cannot-be-resolved";
-import { missing } from "somewhere";
+// output (with `compress.treeshake.invalidImportSideEffects: true` and `mangle: false`)
+import { missing } from "./dependency.js";
+import { unused } from "missing-package";
 
 // output (with `compress.treeshake.invalidImportSideEffects: false`)
+import "./dependency.js";
+import "missing-package";
 ```

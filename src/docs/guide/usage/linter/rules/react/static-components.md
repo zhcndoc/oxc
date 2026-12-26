@@ -1,12 +1,12 @@
 ---
 title: "react/static-components | Oxlint"
 rule: "react/static-components"
-category: "正确性"
+category: "Correctness"
 version: "1.79.0"
 default: false
 type_aware: false
 fix: "none"
-upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/static-components.md"
+upstream: "https://react.dev/reference/eslint-plugin-react-hooks/lints/static-components"
 ---
 
 <!-- 此文件由 tasks/website_linter/src/rules/doc_page.rs 自动生成。请勿手动编辑。 -->

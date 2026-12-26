@@ -1,11 +1,11 @@
 ---
 title: "typescript/no-unnecessary-boolean-literal-compare | Oxlint"
 rule: "typescript/no-unnecessary-boolean-literal-compare"
-category: "可疑"
+category: "Suspicious"
 version: "1.12.0"
 default: false
 type_aware: true
-fix: "pending"
+fix: "fixable_fix"
 upstream: "https://typescript-eslint.io/rules/no-unnecessary-boolean-literal-compare/"
 ---
 

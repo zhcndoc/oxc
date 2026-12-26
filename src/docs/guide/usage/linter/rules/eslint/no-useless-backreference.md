@@ -1,7 +1,7 @@
 ---
 title: "eslint/no-useless-backreference | Oxlint"
 rule: "eslint/no-useless-backreference"
-category: "正确性"
+category: "Correctness"
 version: "0.16.10"
 default: true
 type_aware: false
@@ -38,11 +38,11 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 以下是此规则的**错误**代码示例：
 
 ```js
-/\1(a)/; // 反向引用出现在组之前
-/(a|\1b)/; // 组和引用位于不同的分支中
-/(?<=\1(a))b/; // 在后顾中先于组使用反向引用
-/\1(?!(a))/; // 组位于负向先行断言中
-/(a\1)/; // 反向引用位于其自身的组内
+/\1(a)/; // backreference appears before group
+/(a|\1b)/; // group and reference are in different alternatives
+/(?<=(a)\1)b/; // backreference used after group in lookbehind
+/\1(?!(a))/; // group is inside negative lookahead
+/(a\1)/; // backreference is inside its own group
 ```
 
 以下是此规则的**正确**代码示例：

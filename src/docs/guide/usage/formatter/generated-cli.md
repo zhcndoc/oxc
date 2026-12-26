@@ -33,12 +33,21 @@ search: false
 - **`    --disable-nested-config`** &mdash;
   不在子目录中搜索配置文件
 
+<a id="ignore-options"></a>
+
 ## 忽略选项
 
 - **`    --ignore-path`**=_`PATH`_ &mdash;
-  忽略文件的路径。可以指定多次。如果未指定，则使用当前目录中的 .gitignore 和 .prettierignore。
+  Path to ignore file(s). Can be specified multiple times. If not specified, `.prettierignore` in the current directory is used.
 - **`    --with-node-modules`** &mdash;
   格式化 node_modules 目录中的代码（默认跳过）
+- **`    --no-ignore`** &mdash;
+  Disable ignore sources; without a value, disables `all`. Takes an optional comma-separated list of kinds attached with `=`, e.g. `--no-ignore=vcs,config`:
+
+* `vcs` - `.gitignore` files and `.git/info/exclude`
+* `cli` - `.prettierignore` files, `--ignore-path` flags and `!` prefixed exclude paths (those are ignored even when passed)
+* `config` - `ignorePatterns` in config files
+* `all` - all of the above
 
 ## 运行时选项
 

@@ -36,7 +36,7 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 以下是此规则的**错误**代码示例：
 
 ```javascript
-arr.reduce((acc, x) => ({ ...acc, [x]: fn(x) }), {});
+arr.reduce((acc, x) => [...acc, fn(x)], []);
 Object.keys(obj).reduce((acc, el) => ({ ...acc, [el]: fn(el) }), {});
 
 let foo = [];
@@ -52,11 +52,16 @@ function fn(x) {
   // ...
 }
 
-arr.reduce((acc, x) => acc.push(fn(x)), []);
+arr.reduce((acc, x) => {
+  acc.push(fn(x));
+  return acc;
+}, []);
 Object.keys(obj).reduce((acc, el) => {
   acc[el] = fn(el);
+  return acc;
 }, {});
-// 对非累加器使用展开语法应尽可能避免，但本规则不禁止
+// spreading non-accumulators should be avoided if possible, but is not
+// banned by this rule
 Object.keys(obj).reduce((acc, el) => {
   acc[el] = { ...obj[el] };
   return acc;

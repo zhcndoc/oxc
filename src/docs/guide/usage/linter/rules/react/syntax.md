@@ -1,12 +1,12 @@
 ---
 title: "react/syntax | Oxlint"
 rule: "react/syntax"
-category: "限制"
+category: "Restriction"
 version: "1.79.0"
 default: false
 type_aware: false
 fix: "none"
-upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/syntax.md"
+upstream: "https://github.com/facebook/react/blob/main/packages/eslint-plugin-react-hooks/README.md"
 ---
 
 <!-- 此文件由 tasks/website_linter/src/rules/doc_page.rs 自动生成。请勿手动编辑。 -->

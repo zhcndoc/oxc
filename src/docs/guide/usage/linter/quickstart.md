@@ -7,6 +7,10 @@ description: 安装 Oxlint 并了解常见工作流程。
 
 本页展示了 Oxlint 的推荐设置和最常见的工作流程，并提供可复制粘贴的命令。
 
+::: tip Vite+ 用户
+Vite+ 已内置 Oxlint，无需单独安装。有关设置和用法，请参阅 [Vite+ 文档](https://viteplus.dev/guide/lint)。
+:::
+
 ## 安装
 
 将 `oxlint` 安装为开发依赖：
@@ -146,7 +150,7 @@ oxlint --init
 
 然后根据需要自定义 `.oxlintrc.json`。请参阅 [配置](/docs/guide/usage/linter/config)。
 
-或者，Oxlint 支持名为 `oxlint.config.ts` 或 `oxlint.config.mts` 的 TypeScript 配置文件。详情请参阅 [配置](/docs/guide/usage/linter/config#typescript-config)。
+Oxlint 也支持名为 `oxlint.config.ts` 或 `oxlint.config.mts` 的 TypeScript 配置文件。详情见 [配置](/docs/guide/usage/linter/config#typescript-config-file-oxlint-config-ts)。
 
 然后运行 Oxlint：
 
@@ -194,7 +198,7 @@ oxlint --ignore-path .oxlintignore
 oxlint --ignore-pattern "dist/**" --ignore-pattern "*.min.js"
 ```
 
-禁用 `.eslintignore` 和 CLI 忽略选项：
+禁用所有忽略来源，包括 `.gitignore` 和 `ignorePatterns`：
 
 ```sh
 oxlint --no-ignore

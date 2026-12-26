@@ -92,6 +92,77 @@ Oxc 支持降级以下语法。请注意，与 RegExp 相关的转换只会将 R
 - RegExp 粘性标志（`/foo/y`）
 - RegExp Unicode 标志（`/foo/u`）
 
+## 装饰器 {#decorators}
+
+Oxc 会降级转换标准装饰器（[TC39 提案](https://github.com/tc39/proposal-decorators)）及 auto-accessors。
+
+Oxc 遵循当前的装饰器提案，并包含对 [提案仓库](https://github.com/tc39/proposal-decorators/issues) 中已知问题的修复。其他差异在 [#30265](https://github.com/oxc-project/oxc/issues/30265) 中跟踪。
+
+### 何时降级转换装饰器 {#when-decorators-are-lowered}
+
+目标为 `esnext` 或未设置目标时，Oxc 会保留标准装饰器。目标明确为 `es2022` 或 `chrome100` 等版本时，则会对其进行降级转换。
+
+当指定明确的目标时，Oxc 会降级转换装饰器，并在默认的运行时辅助函数模式下从 `@oxc-project/runtime` 导入所需的辅助函数：
+
+```js
+// Input
+function logged(value, context) {
+  console.log(context.name);
+  return value;
+}
+
+@logged
+class Example {}
+```
+
+```js
+// Options
+{
+  target: "es2022",
+  sourceType: "module",
+}
+```
+
+```js
+// Output
+import _decoratorStart from "@oxc-project/runtime/helpers/decoratorStart";
+import _decorateElement from "@oxc-project/runtime/helpers/decorateElement";
+import _runInitializers from "@oxc-project/runtime/helpers/runInitializers";
+
+var _Example_decorators;
+let _init;
+
+function logged(value, context) {
+  console.log(context.name);
+  return value;
+}
+
+_Example_decorators = [[void 0, logged]];
+class Example {}
+
+_init = _decoratorStart(null);
+Example = _decorateElement(_init, 0, "Example", _Example_decorators, Example);
+_runInitializers(_init, 1, Example);
+```
+
+使用 `decorator.lower` 覆盖目标设置：
+
+```js
+// Lower decorators even with an esnext target.
+await transform("lib.js", sourceCode, {
+  target: "esnext",
+  decorator: { lower: true },
+});
+
+// Keep decorators even with an es2022 target.
+await transform("lib.js", sourceCode, {
+  target: "es2022",
+  decorator: { lower: false },
+});
+```
+
+`decorator.legacy: true` 会切换到 [TypeScript 的实验性装饰器](./typescript#decorators)，并优先于 `decorator.lower`。旧版装饰器始终降级转换，因此 `decorator.lower` 在旧版模式下无效。与 TypeScript 一样，非旧版模式下对参数使用装饰器会报错。
+
 ## 警告
 
 如果目标运行时不支持以下语法，Oxc transformer 会发出警告。
@@ -160,8 +231,6 @@ const result = await transform("lib.js", "const foo = a ?? b;", {
 
 以下语法不会被 Oxc transformer 降级。
 
-- ESNext
-  - 装饰器（跟踪于 [#9170](https://github.com/oxc-project/oxc/issues/9170)）（注意 [TypeScript 中的实验性装饰器是受支持的](./typescript#decorators)）
 - ES2025
   - RegExp 修饰符（跟踪于 [#11826](https://github.com/oxc-project/oxc/issues/11826)）
   - 重复的命名捕获组（跟踪于 [#11827](https://github.com/oxc-project/oxc/issues/11827)）

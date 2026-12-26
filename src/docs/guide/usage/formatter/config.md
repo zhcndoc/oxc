@@ -188,6 +188,54 @@ Glob 模式相对于包含 Oxfmt 配置文件的目录进行解析。
 3. 配置文件 `overrides` 选项
 4. 对于未设置的字段，回退到 `.editorconfig` 支持的选项。
 
+## 文件关联 {#associations}
+
+使用 `associations` 字段将匹配到的文件按指定语言格式化，无需根据文件名检测语言。它对应 Prettier 的 `overrides[].options.parser`。
+
+::: code-group
+
+```json [.oxfmtrc.json]
+{
+  "associations": [
+    {
+      "files": ["*.svg", "*.wxml"],
+      "language": "html"
+    },
+    {
+      "files": ["src/app/**/*.html"],
+      "language": "angular-html"
+    }
+  ]
+}
+```
+
+```ts [oxfmt.config.ts]
+import { defineConfig } from "oxfmt";
+
+export default defineConfig({
+  associations: [
+    {
+      files: ["*.svg", "*.wxml"],
+      language: "html",
+    },
+    {
+      files: ["src/app/**/*.html"],
+      language: "angular-html",
+    },
+  ],
+});
+```
+
+:::
+
+每个关联项包含：
+
+- `files`（必需）：匹配文件的 Glob 模式
+- `excludeFiles`（可选）：从此关联中排除的 glob 模式
+- `language`（必填）：用来格式化匹配文件的语言，使用 [Shiki 语言 ID](https://shiki.style/languages)（与 Markdown 代码围栏相同）。例如用 `angular-html` 代替 `angular`，用 `typescript` 代替 `babel-ts`。可用的值见 [配置文件参考](./config-file-reference#associations)
+
+当文件匹配多个关联时，后面的关联优先。
+
 ## Oxfmt 特定选项
 
 ### `insertFinalNewline`

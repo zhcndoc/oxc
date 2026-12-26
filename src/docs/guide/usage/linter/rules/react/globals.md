@@ -1,12 +1,12 @@
 ---
 title: "react/globals | Oxlint"
 rule: "react/globals"
-category: "正确性"
+category: "Correctness"
 version: "1.79.0"
 default: false
 type_aware: false
 fix: "none"
-upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/globals.md"
+upstream: "https://react.dev/reference/eslint-plugin-react-hooks/lints/globals"
 ---
 
 <!-- 此文件由 tasks/website_linter/src/rules/doc_page.rs 自动生成。请勿手动编辑。 -->

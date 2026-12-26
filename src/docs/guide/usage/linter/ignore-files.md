@@ -10,6 +10,8 @@ description: 控制 Oxlint 检查哪些文件。
 > [!TIP]
 > 强烈建议在 Oxlint 配置文件（`.oxlintrc.json` 或 `oxlint.config.ts`）中使用 `"ignorePatterns"` 来忽略文件，而不是使用单独的忽略文件。这确保每位开发者在所有运行 Oxlint 的工具和命令中拥有相同的忽略规则，尤其是 IDE/编辑器集成。它还将配置集中到一个文件中。
 
+<a id="default-ignores"></a>
+
 ## 默认忽略
 
 Oxlint 自动忽略：
@@ -20,7 +22,7 @@ Oxlint 自动忽略：
 
 隐藏文件不会被自动忽略。
 
-`.gitignore` 会限制文件发现范围。即使显式命名的文件匹配 `.gitignore`，仍会对其进行检查；而显式命名的被忽略目录会被跳过，因为需要发现其中的内容。
+`.gitignore` 决定如何发现文件。即使显式指定的文件匹配 `.gitignore`，仍会对其执行 lint。显式指定的已忽略目录会被跳过，因为仍需遍历目录来发现其中的文件。要检查该目录，请使用 [`--no-ignore=vcs`](#disable-ignoring)。
 
 ## `ignorePatterns`
 
@@ -100,12 +102,29 @@ export default defineConfig({
 
 这使得遍历成为可能，同时仍然忽略几乎所有内容。
 
+<a id="disable-ignoring"></a>
+
 ## 禁用忽略
 
-要禁用 `.eslintignore`、`--ignore-path` 和 `--ignore-pattern`，请使用 `--no-ignore`：
+要禁用所有忽略来源，请使用 `--no-ignore`：
 
 ```bash
 oxlint --no-ignore
 ```
 
-这不会禁用 Oxlint 配置中的 `ignorePatterns`，也不会禁用目录发现期间的 `.gitignore` 过滤。
+如果只禁用部分来源，可使用逗号分隔的类型列表，例如用 `vcs` 来禁用 `.gitignore`：
+
+```bash
+# Lint gitignored files, such as build output
+oxlint --no-ignore=vcs
+```
+
+所有类型见 [`--no-ignore`](./cli#ignore-files)。
+
+`.git` 目录和已压缩文件的 [默认忽略规则](#default-ignores) 仍然生效。
+
+> [!WARNING]
+> Oxlint 自身不会跳过 `node_modules`，通常由 `.gitignore` 排除。
+> 因此，`--no-ignore` 和 `--no-ignore=vcs` 也会检查 `node_modules` 中的文件。
+
+在 Oxlint v1.98.0 之前，不带参数的 `--no-ignore` 只会禁用 `cli`。使用 `--no-ignore=cli` 可保留此行为。

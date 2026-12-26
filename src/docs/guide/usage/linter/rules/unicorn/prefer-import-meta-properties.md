@@ -31,6 +31,10 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 `import.meta.dirname` 等价于 `path.dirname(import.meta.filename)`。
 此规则会用 `import.meta.dirname` 和 `import.meta.filename` 替换传统模式。
 
+`fileURLToPath(new URL('.', import.meta.url))` and the equivalent `'./'` form are
+allowed because they return a path with a trailing separator, unlike
+`import.meta.dirname`.
+
 ### 示例
 
 以下是此规则的**错误**代码示例：
@@ -42,7 +46,6 @@ import { fileURLToPath } from "url";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const dirname = path.dirname(import.meta.filename);
-const dirname = fileURLToPath(new URL(".", import.meta.url));
 ```
 
 以下是此规则的**正确**代码示例：

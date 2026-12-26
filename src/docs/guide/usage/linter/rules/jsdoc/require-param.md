@@ -50,9 +50,9 @@ function quux(foo) {}
 
 类型：`boolean`
 
-默认值：`false`
+默认值：`true`
 
-是否检查构造函数方法。
+Whether to check constructor methods. Defaults to `true`.
 
 ### checkDestructured
 
@@ -77,9 +77,9 @@ function quux(foo) {}
 
 类型：`boolean`
 
-默认值：`true`
+默认值：`false`
 
-是否检查 getter 方法。
+Whether to check getter methods. Defaults to `false`.
 
 ### checkRestProperty
 
@@ -93,9 +93,9 @@ function quux(foo) {}
 
 类型：`boolean`
 
-默认值：`true`
+默认值：`false`
 
-是否检查 setter 方法。
+Whether to check setter methods. Defaults to `false`.
 
 ### checkTypesPattern
 

@@ -6,7 +6,7 @@ version: "1.79.0"
 default: false
 type_aware: false
 fix: "none"
-upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/capitalized-calls.md"
+upstream: "https://github.com/facebook/react/blob/main/packages/eslint-plugin-react-hooks/README.md"
 ---
 
 <!-- 此文件由 tasks/website_linter/src/rules/doc_page.rs 自动生成。请勿手动编辑。 -->
@@ -52,6 +52,29 @@ function Component() {
   );
 }
 ```
+
+## Configuration
+
+This rule accepts a configuration object with the following properties:
+
+### allow
+
+type: `string[]`
+
+default: `[]`
+
+Exact names of capitalized functions that may be called directly.
+Forwarded to the React Compiler's `validateNoCapitalizedCalls`
+environment option.
+
+### allowPattern
+
+type: `string`
+
+A regex pattern; capitalized functions whose name matches may be called
+directly, checked alongside `allow`. Useful when a codebase has a
+naming convention for capitalized non-component factories, such as
+generated event or schema builders (e.g. `"Event$"`).
 
 ## 如何使用
 

@@ -1,8 +1,8 @@
 ---
 title: "typescript/no-generated-empty-object-type | Oxlint"
 rule: "typescript/no-generated-empty-object-type"
-category: "可疑"
-version: "next"
+category: "Suspicious"
+version: "1.86.0"
 default: false
 type_aware: true
 fix: "none"
@@ -59,7 +59,7 @@ type Referenced<T extends object> = Mapped<T>;
 
 ## 版本
 
-此规则在 vnext 中添加。
+This rule was added in v1.86.0.
 
 ## 参考
 

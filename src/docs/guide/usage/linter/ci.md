@@ -15,10 +15,11 @@ description: 在 CI 中或作为 git hook 运行 Oxlint。
 
 ### GitHub Actions
 
-首先，如果你还没有 `lint` 脚本，请将其添加到 `package.json` 中：
+提交 `pnpm-lock.yaml`，并在 `package.json` 中设置 pnpm 版本和 `lint` 脚本：
 
 ```json [package.json]
 {
+  "packageManager": "pnpm@11.24.0",
   "scripts": {
     "lint": "oxlint"
   }
@@ -35,25 +36,24 @@ on:
   push:
     branches: [main]
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   oxlint:
     runs-on: ubuntu-latest
     steps:
-      # 注意：出于安全考虑，强烈建议将所有
-      # actions 固定到特定的 SHA 哈希，而不是使用像这样
-      # 的版本标签。
+      # NOTE: For security, it is strongly recommended to pin all
+      # actions to a specific SHA hash instead of using a version
+      # tag like this.
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
           cache: pnpm
 
-      # 或者在这里使用 npm install / yarn install
+      # alternatively use npm install / yarn install here
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
 ```

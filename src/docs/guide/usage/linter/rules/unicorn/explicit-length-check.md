@@ -33,9 +33,11 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 ```javascript
 const isEmpty = foo.length == 0;
 const isEmpty = foo.length < 1;
+const isEmpty = foo.length <= 0;
 const isEmpty = 0 === foo.length;
 const isEmpty = 0 == foo.length;
 const isEmpty = 1 > foo.length;
+const isEmpty = 0 >= foo.length;
 
 const isEmpty = !foo.length;
 const isEmpty = !(foo.length > 0);

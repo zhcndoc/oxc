@@ -1,5 +1,6 @@
 ---
 title: "不支持的功能 | Oxfmt"
+description: Oxfmt 尚不支持的 Prettier 功能和选项。
 ---
 
 # 不支持的功能
@@ -20,21 +21,6 @@ title: "不支持的功能 | Oxfmt"
 
 ## Prettier 插件
 
-不支持。但是，Oxfmt 提供了内置的替代方案：
-
-- `sortImports`
-  - 基于 `eslint-plugin-perfectionist/sort-imports`
-  - 默认禁用
-- `sortTailwindcss`
-  - 基于 `prettier-plugin-tailwindcss`
-  - 默认禁用
-- `sortPackageJson`
-  - 基于 `prettier-plugin-packagejson`
-  - 默认启用
-- `jsdoc`
-  - 基于 `prettier-plugin-jsdoc`
-  - 默认禁用
-
-详见 [配置文件参考](./config-file-reference)。
+不支持安装 Prettier 插件，但常用插件的功能已内置。参见 [超越 Prettier](./beyond-prettier#built-in-plugins)。
 
 关于 Oxfmt 在不同框架和文件类型中支持的内容，请参阅 [兼容性矩阵](/compatibility)。

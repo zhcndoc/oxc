@@ -1,5 +1,6 @@
 ---
 title: Oxlint Beta 版
+date: 2025-03-15
 outline: deep
 authors:
   - boshen
@@ -58,7 +59,7 @@ $ deno run npm:oxlint@latest
 - 显著的性能改进，与上一个版本相比速度最快提升两倍
 - 内置超过 500 条规则，无需额外安装
 - 来自 `typescript`、`unicorn`、`react`、`react-perf`、`nextjs`、`import`、`jsdoc`、`jsx-a11y`、`node`、`promise`、`jest`、`vitest` 插件的许多规则现已完成。
-- 支持通过 [`.oxlintrc.json` 文件](/docs/guide/usage/linter/nested-config.html#configuration-file-format) 进行配置，包括 [嵌套配置文件](/docs/guide/usage/linter/nested-config.html)，使用 `extends` 在文件间共享配置，对特定文件应用 `overrides` 等。
+- 支持通过 [`.oxlintrc.json` 文件](/docs/guide/usage/linter/config#configuration-file-format) 配置，包括 [嵌套配置文件](/docs/guide/usage/linter/nested-config.html)、使用 `extends` 在文件间共享配置、向特定文件应用 `overrides` 等。
 - 支持对 `.astro`、`.svelte` 和 `.vue` 文件中的 `<script>` 内容进行 lint 检查，无需额外配置。
 - 允许对文件应用 [自动修复](/docs/guide/usage/linter/automatic-fixes.html) 和建议。
 
@@ -69,7 +70,7 @@ $ deno run npm:oxlint@latest
 第一个 [Oxlint 正式发布 (GA) 版本](./2023-12-12-announcing-oxlint.md) 总共有 205 条规则，其中 70 条默认启用。此 Beta 版本现在总共包含 502 条规则，其中 99 条默认启用（默认启用的规则数量增加了 41%）。
 
 | 规则类型     | 规则数量 (GA) | 规则数量 (beta) | 增加            |
-| ------------ | ------------- | --------------- | --------------- |
+| --------------- | --------------- | ----------------- | -------------- |
 | 默认规则     | 70            | 99              | +29 条规则      |
 | 正确性       | 88            | 173             | +88 条规则      |
 | 性能         | 0             | 9               | +9 条规则       |
@@ -82,11 +83,11 @@ $ deno run npm:oxlint@latest
 尽管添加了许多默认启用的新规则，Oxlint 现在的速度比以往任何时候都快。以下是一些流行仓库的 [基准测试](https://gist.github.com/camchenry/cb09f6fae14ec1e3df1f72938b7350c8)：
 
 | 仓库                | 文件数量 | Lint 时间 (GA) | Lint 时间 (beta) | 加速      |
-| ------------------- | -------- | -------------- | ---------------- | --------- |
-| `elastic/kibana`    | 68,591   | 6.02s          | **3.11s**        | **1.94x** |
-| `microsoft/vscode`  | 5,703    | 1.697s         | **0.792s**       | **2.14x** |
-| `vitest-dev/vitest` | 1,732    | 105ms          | **50ms**         | **2.1x**  |
-| `vuejs/core`        | 1,063    | 217ms          | **89ms**         | **2.44x** |
+| ------------------- | ---------- | -------------- | ---------------- | --------- |
+| `elastic/kibana`    | 68,591     | 6.02s          | **3.11s**        | **1.94x** |
+| `microsoft/vscode`  | 5,703      | 1.697s         | **0.792s**       | **2.14x** |
+| `vitest-dev/vitest` | 1,732      | 105ms          | **50ms**         | **2.1x**  |
+| `vuejs/core`        | 1,063      | 217ms          | **89ms**         | **2.44x** |
 
 ## 路线图
 

@@ -1,11 +1,11 @@
 ---
 title: "typescript/prefer-as-const | Oxlint"
 rule: "typescript/prefer-as-const"
-category: "正确性"
+category: "Correctness"
 version: "0.0.8"
 default: true
 type_aware: false
-fix: "conditional_fix"
+fix: "conditional_safe_fix_or_suggestion"
 upstream: "https://typescript-eslint.io/rules/prefer-as-const/"
 ---
 
@@ -30,8 +30,9 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 `as const`：告诉 TypeScript 自动推断字面量类型  
 `as` 加字面量类型：显式告诉 TypeScript 该字面量类型
 
-通常更推荐使用 `as const`，因为它不需要重新输入字面量值。
-当显式字面量类型的 `as` 可以被 `as const` 替换时，此规则会报告。
+`as const` is generally preferred, as it doesn't require re-typing the literal value.
+This rule reports when an explicit literal type can be replaced with a const assertion,
+including angle-bracket assertions in `.ts` files.
 
 ### 示例
 

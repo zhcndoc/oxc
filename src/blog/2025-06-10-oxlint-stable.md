@@ -1,5 +1,6 @@
 ---
 title: Oxlint v1.0 稳定版
+date: 2025-06-10
 outline: deep
 authors:
   - boshen
@@ -135,10 +136,10 @@ _Oxlint 在终端中运行，带有详细的错误报告_
 我们的 [基准测试](https://github.com/oxc-project/bench-javascript-linter) 显示，在相同设置下，Oxlint 比 ESLint 快约 50~100 倍。
 
 | 工具          | 时间     |
-| ------------- | -------- |
+| ---------------------- | -------- |
 | oxlint (多线) | 615.3 ms |
 | oxlint (单线) | 1.840 s  |
-| eslint        | 33.481 s |
+| eslint                 | 33.481 s |
 
 ## 路线图
 

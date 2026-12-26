@@ -5,7 +5,7 @@ category: "Pedantic"
 version: "0.0.21"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "conditional_fix"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-prototype-methods.md"
 ---
 
@@ -24,7 +24,7 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 为什么这不好？
 
-从 `Array` 或 `Object` 的实例中“借用”方法，不如直接从相应的原型中获取它来得清晰。
+“Borrowing” a method from an instance of `Array`, `Object`, or the global object is less clear than getting it from the corresponding prototype.
 
 ### 示例
 
@@ -33,6 +33,7 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 ```javascript
 const array = [].slice.apply(bar);
 const type = {}.toString.call(foo);
+const globalType = globalThis.toString.call(foo);
 Reflect.apply([].forEach, arrayLike, [callback]);
 ```
 

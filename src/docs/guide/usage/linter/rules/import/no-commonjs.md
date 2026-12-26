@@ -1,7 +1,7 @@
 ---
 title: "import/no-commonjs | Oxlint"
 rule: "import/no-commonjs"
-category: "限制"
+category: "Restriction"
 version: "0.11.0"
 default: false
 type_aware: false
@@ -24,8 +24,8 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 为什么这很糟糕？
 
-ESM 模块或 TypeScript 使用 `import` 和 `export` 语法，而不是 CommonJS 语法。
-此规则强制使用更现代的模块系统，以提高代码库的可维护性和一致性。
+ESM modules or TypeScript uses `import` and `export` syntax instead of CommonJS syntax.
+This rule enforces the use of more modern module systems to improve maintainability and consistency across the codebase.
 
 ### 示例
 

@@ -73,12 +73,20 @@ console.log({ foo: 42, ...(await getData()) });
 
 ### checksConditionals
 
-type: `boolean`
+type: `object | boolean`
 
-default: `true`
+#### checksConditionals.flagUnions
 
-是否检查在条件语句中使用 Promise。
-当为 true 时，不允许在期望布尔值的条件中使用 Promise。
+type: `"none" | "strict" | "all"`
+
+default: `"none"`
+
+Controls which union types are reported in conditionals.
+
+- `"none"` only reports values that are always Promise-like.
+- `"strict"` also reports unions where the non-Promise types match the awaited Promise types,
+  such as `Promise<number> | number`.
+- `"all"` reports any union containing a Promise-like type.
 
 ### checksSpreads
 

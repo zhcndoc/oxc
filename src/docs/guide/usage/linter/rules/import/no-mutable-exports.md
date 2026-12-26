@@ -32,10 +32,10 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ```js
 export let count = 2;
-export var count = 3;
+export var total = 3;
 
-let count = 4;
-export { count };
+let value = 4;
+export { value };
 ```
 
 以下是此规则的**正确**代码示例：

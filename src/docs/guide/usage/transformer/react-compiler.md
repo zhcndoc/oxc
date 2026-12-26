@@ -1,12 +1,8 @@
 # React 编译器
 
-Oxc 对 [React 编译器](https://react.dev/learn/react-compiler) 提供实验性支持，它会自动对 React 组件和 hooks 进行记忆化。
+Oxc 的 [React Compiler](https://react.dev/learn/react-compiler) 支持已可用于生产环境。编译器会自动对 React 组件和钩子进行记忆化。
 
-::: warning
-此功能处于实验阶段，并且仍在积极开发中。选项和行为可能会发生变化。
-:::
-
-在底层，Oxc 集成的是 [React Compiler 的 Rust 移植版](https://github.com/facebook/react/pull/36173)，而不是基于 Babel 的 `babel-plugin-react-compiler`。Oxc [在仓库内引入并维护该编译器](https://github.com/oxc-project/oxc/tree/main/crates/oxc_react_compiler)，使其能够直接处理 Oxc 的 AST。
+Oxc 采用 [React Compiler 的 Rust 移植版](https://github.com/react/react/pull/36173)，它直接在 Oxc 的 AST 上运行。该移植版已迁到 GitHub 的 React 组织，位于 [react/compiler](https://github.com/react/compiler)。
 
 ## 通用用法
 
@@ -47,4 +43,4 @@ React Compiler [需要原始源代码](https://react.dev/learn/react-compiler/in
 
 违反 [React 规则](https://react.dev/reference/rules)的代码也会被跳过，而不是进行优化——例如内部可变性，或基于可观察变更构建的库（如 MobX 的 `observer()`）。
 
-要查找这类代码，Oxlint 提供了实验性的 [由 React Compiler 驱动的规则](/blog/2026-08-18-react-compiler-support#oxlint)，这些规则会在仅 lint 模式下运行相同的分析，并报告具体的违规类别。
+要定位这类代码，可以使用 Oxlint 提供的 [由 React Compiler 支持的规则](/blog/2026-08-18-react-compiler-support#oxlint)。这些规则会以仅 lint 模式运行同样的分析，并报告特定类别的违规。

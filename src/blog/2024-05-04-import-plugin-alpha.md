@@ -1,5 +1,6 @@
 ---
 title: Oxlint Import 插件 Alpha 版
+date: 2024-05-04
 outline: deep
 authors:
   - boshen

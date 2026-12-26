@@ -1,12 +1,12 @@
 ---
 title: "react/purity | Oxlint"
 rule: "react/purity"
-category: "正确性"
+category: "Correctness"
 version: "1.79.0"
 default: false
 type_aware: false
 fix: "none"
-upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/purity.md"
+upstream: "https://react.dev/reference/eslint-plugin-react-hooks/lints/purity"
 ---
 
 <!-- 此文件由 tasks/website_linter/src/rules/doc_page.rs 自动生成。请勿手动编辑。 -->
@@ -21,6 +21,10 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 ### 功能
 
 通过检查组件和 Hook 是否在渲染期间调用了已知的非纯函数（例如 `Math.random()`、`Date.now()` 或 `performance.now()`），验证组件和 Hook 是否为纯函数。
+
+Async function components are exempt, including impure calls in nested
+callbacks. An async component is a Server Component: it renders once per
+request and does not re-render. Async hooks are still checked.
 
 此规则由 React Compiler 提供支持，React Compiler 每个文件只运行一次，并与其他 React Compiler 规则共享。移植自
 [`react-hooks/purity`](https://react.dev/reference/eslint-plugin-react-hooks/lints/purity)。
@@ -47,6 +51,16 @@ import { useState } from "react";
 function Component() {
   const [rand, setRand] = useState(0);
   return <button onClick={() => setRand(Math.random())}>{rand}</button>;
+}
+
+async function Posts({ posts }) {
+  return (
+    <ul>
+      {posts.map((post) => (
+        <li key={post.id}>{Date.now()}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 

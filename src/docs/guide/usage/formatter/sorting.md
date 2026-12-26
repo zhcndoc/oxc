@@ -1,5 +1,6 @@
 ---
 title: "排序 | Oxfmt"
+description: 使用内置选项排序导入、Tailwind CSS 类名和 package.json 字段。
 ---
 
 # 排序
@@ -11,6 +12,8 @@ Oxfmt 包含用于导入、Tailwind 类和 package.json 的排序功能。
 - [排序 package.json 字段](#sort-package-json-fields)
 
 详见 [配置文件参考](./config-file-reference)。
+
+<a id="sort-imports"></a>
 
 ## 排序导入
 
@@ -149,6 +152,8 @@ export default defineConfig({
 并非所有 `perfectionist` 选项都可用。特别是依赖源文件外部信息的选项不受支持。
 例如，`tsconfigPath` 会通过 `tsconfig.json` 解析 TypeScript 路径别名。要将别名导入归类为内部导入，请在 `internalPattern` 中列出其前缀，或使用 `customGroups` 匹配它们。
 
+<a id="sort-tailwind-css-classes"></a>
+
 ## 排序 Tailwind CSS 类
 
 排序 Tailwind 工具类。
@@ -186,6 +191,8 @@ export default defineConfig({
 :::
 
 不支持 `attributes` 和 `functions` 的正则表达式模式。
+
+<a id="sort-package-json-fields"></a>
 
 ## 排序 package.json 字段
 

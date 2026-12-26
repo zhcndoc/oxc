@@ -1,5 +1,6 @@
 ---
 title: React Compiler 支持
+date: 2026-08-18
 outline: deep
 authors:
   - boshen
@@ -35,7 +36,7 @@ React Compiler 的规则类别与上游 ESLint 预设保持一致。我们已将
 如果你启用了之前的 nursery `react/react-compiler` 规则，请将其从配置中移除。它已被下面按类别划分的规则所取代。
 
 | 规则名称                                                                                               | ESLint 预设        | Oxlint 类别 | 备注                                                                            |
-| ------------------------------------------------------------------------------------------------------- | -------------------- | --------------- | ---------------------------------------------------------------------------------- |
+| ------------------------------------------------------------------------------------------------------- | -------------------- | --------------- | ------------------------------------------------------------------------------- |
 | [`error-boundaries`](/docs/guide/usage/linter/rules/react/error-boundaries)                             | `recommended`        | `correctness`   |                                                                                 |
 | [`globals`](/docs/guide/usage/linter/rules/react/globals)                                               | `recommended`        | `correctness`   |                                                                                 |
 | [`immutability`](/docs/guide/usage/linter/rules/react/immutability)                                     | `recommended`        | `correctness`   |                                                                                 |

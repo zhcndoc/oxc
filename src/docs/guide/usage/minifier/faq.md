@@ -2,7 +2,9 @@
 
 ## Top level variables are removed
 
-Top level variables are removed when the source type is `module`. This is because top level variables in module code are not accessible from other modules. Contrary to that, top level variables in script code are treated as global variables and are accessible from other scripts. If you expect the top level variables to be kept, you should not use a `.mjs` filename nor enable the `module` option.
+压缩可移除 ES 模块和 CommonJS 文件中未使用、也未导出的顶层绑定。`module: true` 会强制使用 ES 模块模式，设置 `module: false` 无法强制使用脚本模式。Oxc 仍会根据文件名和（适用时的）源代码语法判断源文件类型。
+
+设置 [`compress.unused: false`](./dead-code-elimination#unused-declarations) 以保留未使用的声明。如果还需保留原有名称，请设置 [`mangle.toplevel: false`](./mangling#top-level-variables) 或用 `mangle: false` 关闭名称缩短。
 
 ## New lines in strings are not removed
 

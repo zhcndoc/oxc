@@ -24,8 +24,10 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 为什么这不好？
 
-解构非常有用，但它也可能让某些代码更难阅读。
-此规则会阻止在从数组解构时忽略连续值（例如 `let [,,foo] = array`）。
+Destructuring can be very useful, but it can also make some code harder to read.
+This rule prevents ignoring consecutive values (e.g. `let [,,foo] = array`)
+and assigning destructured values to object properties (e.g. `[object.property] = parts`)
+when destructuring from an array.
 
 ### 示例
 
@@ -34,6 +36,7 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 ```javascript
 const [, , foo] = parts;
 const [, , ...rest] = parts;
+[object.property] = parts;
 ```
 
 以下是此规则的**正确**代码示例：
@@ -42,8 +45,10 @@ const [, , ...rest] = parts;
 const [foo] = parts;
 const foo = parts[3];
 const rest = parts.slice(2);
+const [value] = parts;
+object.property = value;
 
-// 一个可以接受
+// One is fine
 const [, foo] = parts;
 ```
 

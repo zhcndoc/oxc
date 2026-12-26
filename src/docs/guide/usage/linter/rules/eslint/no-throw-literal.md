@@ -23,8 +23,8 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 禁止抛出字面量或非 Error 对象作为异常。
 
 ::: warning
-此规则已被弃用，请改用 [typescript/only-throw-error](https://oxc.rs/docs/guide/usage/linter/rules/typescript/only-throw-error.html)。
-与 Javascript 版本相比，typescript 规则更可靠，因为它的误报更少，并且能捕获更多情况。
+This rule has been deprecated, please instead use [typescript/only-throw-error](https://oxc.rs/docs/guide/usage/linter/rules/typescript/only-throw-error.html).
+The TypeScript rule is more reliable than the JavaScript version, as it has less false positive, and can catch more cases.
 :::
 
 ### 为什么这不好？

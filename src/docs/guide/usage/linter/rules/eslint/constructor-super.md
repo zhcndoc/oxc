@@ -1,7 +1,7 @@
 ---
 title: "eslint/constructor-super | Oxlint"
 rule: "eslint/constructor-super"
-category: "正确性"
+category: "Correctness"
 version: "0.0.3"
 default: true
 type_aware: false
@@ -33,25 +33,25 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 此规则**不正确**代码的示例：
 
 ```js
-// 缺少 super() 调用
+// Missing super() call
 class A extends B {
-    constructor() { }
+  constructor() {}
 }
 
-// 非派生类中的 super()
+// super() in non-derived class
 class A {
-    constructor() {
-        super();
-    }
+  constructor() {
+    super();
+  }
 }
 
-// 仅在某些代码路径中调用 super()
+// super() only in some code paths
 class C extends D {
-    constructor() {
-        if (condition) {
-            super();
-        }
+  constructor() {
+    if (condition) {
+      super();
     }
+  }
 }
 ```
 

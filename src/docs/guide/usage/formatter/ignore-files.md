@@ -1,5 +1,6 @@
 ---
 title: "Ignore files | Oxfmt"
+description: 通过 ignorePatterns、.gitignore 和 .prettierignore 从格式化中排除文件。
 ---
 
 # 忽略文件
@@ -9,7 +10,7 @@ Oxfmt 提供了多种排除文件不进行格式化的方法。
 一些忽略机制是全局应用的，而另一些只作用于其所属的配置文件：
 
 | 机制                              | 作用范围              |
-| --------------------------------- | --------------------- |
+| ----------------------------------- | --------------------- |
 | 带有 `!` 前缀的 CLI 路径         | 全局                  |
 | `.prettierignore` / `--ignore-path` | 全局                |
 | 配置中的 `ignorePatterns`         | 仅限该配置           |
@@ -56,15 +57,17 @@ Oxfmt 遵循与 Git 本身相同的 Git 忽略规则：
 
 被 `.gitignore` 忽略的文件如果显式指定**仍然可以被格式化**。
 
-请注意，此例外仅适用于显式指定的**文件**。
-目录目标仍会在应用 `.gitignore` 的情况下遍历，因此 `oxfmt dist` 不会格式化被忽略的 `dist/` 下的文件。
-要格式化这些文件，请指定文件，例如 `oxfmt dist/index.js`，或使用 shell 展开的（不带引号的）glob，例如 `oxfmt dist/**/*.js`。
+请注意，此例外仅适用于显式指定的 **文件**。遍历目录目标时仍会应用 `.gitignore`，因此 `oxfmt dist` 不会格式化已忽略的 `dist/` 下的文件。要格式化它们，可指定文件：`oxfmt dist/index.js`，或使用由 shell 展开的 glob，例如 `oxfmt dist/**/*.js`。也可以使用 [`--no-ignore=vcs`](#disable-ignoring)。
+
+<a id="vcs-directories-and-node-modules"></a>
 
 ## VCS 目录和 `node_modules`
 
 默认忽略：`.git`, `.svn`, `.jj`, `node_modules`
 
 使用 `--with-node-modules` 来包含 `node_modules`。
+
+<a id="lock-files"></a>
 
 ## 锁文件
 
@@ -77,3 +80,22 @@ Oxfmt 遵循与 Git 本身相同的 Git 忽略规则：
 `.prettierignore` 中的文件无法被格式化，即使显式指定也是如此。
 
 对于新项目，优先使用 `ignorePatterns`。
+
+## 禁用忽略 {#disable-ignoring}
+
+要禁用所有忽略来源，请使用 `--no-ignore`：
+
+```bash
+oxfmt --no-ignore
+```
+
+如果只禁用部分来源，可使用逗号分隔的类型列表，例如用 `vcs` 来禁用 `.gitignore`：
+
+```bash
+# Format gitignored files, such as build output
+oxfmt --no-ignore=vcs
+```
+
+所有类型见 [`--no-ignore`](./cli#ignore-options)。
+
+[版本控制目录和 `node_modules`](#vcs-directories-and-node-modules) 以及 [锁文件](#lock-files) 仍会被跳过。

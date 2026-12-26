@@ -1,7 +1,7 @@
 ---
 title: "eslint/no-setter-return | Oxlint"
 rule: "eslint/no-setter-return"
-category: "正确性"
+category: "Correctness"
 version: "0.0.3"
 default: true
 type_aware: false
@@ -22,7 +22,8 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 setter 不能返回值。
 
-对于 TypeScript 代码，可以禁用此规则，因为 TypeScript 编译器会强制执行此检查。
+TypeScript checks setter syntax, but does not check return values from
+setters in property descriptors.
 
 ### 为什么这很糟糕？
 

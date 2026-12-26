@@ -1,11 +1,11 @@
 ---
 title: "react/no-unescaped-entities | Oxlint"
 rule: "react/no-unescaped-entities"
-category: "迂腐"
+category: "Pedantic"
 version: "0.0.15"
 default: false
 type_aware: false
-fix: "待定"
+fix: "fixable_suggestion"
 upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-unescaped-entities.md"
 ---
 

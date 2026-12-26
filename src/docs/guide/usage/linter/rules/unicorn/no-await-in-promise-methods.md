@@ -1,11 +1,11 @@
 ---
 title: "unicorn/no-await-in-promise-methods | Oxlint"
 rule: "unicorn/no-await-in-promise-methods"
-category: "正确性"
+category: "Correctness"
 version: "0.2.18"
 default: true
 type_aware: false
-fix: "fixable_suggestion"
+fix: "conditional_suggestion"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-await-in-promise-methods.md"
 ---
 
@@ -24,9 +24,9 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 为什么这不好？
 
-在传递给 `Promise.all()`、
-`Promise.allSettled()`、`Promise.any()` 或 `Promise.race()` 的参数上使用 `await`
-很可能是个错误。
+Using `await` on promises passed as arguments to `Promise.all()`,
+`Promise.allSettled()`, `Promise.any()`, or `Promise.race()` is likely a
+mistake and delays starting the other promises concurrently.
 
 ### 示例
 
@@ -35,6 +35,8 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 ```javascript
 async function foo() {
   Promise.all([await promise, anotherPromise]);
+  Promise.all([(await promise).foo, anotherPromise]);
+  Promise.all([condition ? await promise : fallbackPromise, anotherPromise]);
   Promise.allSettled([await promise, anotherPromise]);
   Promise.any([await promise, anotherPromise]);
   Promise.race([await promise, anotherPromise]);
@@ -46,6 +48,8 @@ async function foo() {
 ```javascript
 async function foo() {
   Promise.all([promise, anotherPromise]);
+  Promise.all([promise.then((value) => value.foo), anotherPromise]);
+  Promise.all([condition ? promise : fallbackPromise, anotherPromise]);
   Promise.allSettled([promise, anotherPromise]);
   Promise.any([promise, anotherPromise]);
   Promise.race([promise, anotherPromise]);

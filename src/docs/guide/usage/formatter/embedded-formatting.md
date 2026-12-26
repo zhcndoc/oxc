@@ -1,5 +1,6 @@
 ---
 title: "嵌入式格式化 | Oxfmt"
+description: 格式化嵌入 JS/TS 模板字面量和 Markdown 代码块中的 CSS、GraphQL、HTML 等代码。
 ---
 
 # 嵌入式格式化

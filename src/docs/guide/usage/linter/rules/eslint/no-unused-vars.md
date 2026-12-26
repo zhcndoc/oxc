@@ -1,7 +1,7 @@
 ---
 title: "eslint/no-unused-vars | Oxlint"
 rule: "eslint/no-unused-vars"
-category: "正确性"
+category: "Correctness"
 version: "0.7.0"
 default: true
 type_aware: false

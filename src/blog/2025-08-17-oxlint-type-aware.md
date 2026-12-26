@@ -1,5 +1,6 @@
 ---
 title: Oxlint 类型感知预览
+date: 2025-08-17
 outline: deep
 authors:
   - boshen
@@ -12,7 +13,7 @@ authors:
 
 <Alert type="info">
 
-**本文宣布类型感知 linting 的技术预览版。** 对于具有改进稳定性、可配置性和规则覆盖面的最新 alpha 版本，请参阅 [类型感知 Linting Alpha 公告](/blog/2025-12-08-type-aware-alpha)。
+**本文介绍类型感知检查的技术预览版。** 有关如何用 `tsrs` 代替 `tsgolint`，请参阅 [当前配置指南](/docs/guide/usage/linter/type-aware#installation)。
 
 </Alert>
 
@@ -64,11 +65,11 @@ pnpm dlx oxlint@latest --type-aware -A all -D typescript/no-floating-promises
 使用来自 [oxc-ecosystem-ci](https://github.com/oxc-project/oxc-ecosystem-ci) 的项目：
 
 | 项目     | 文件 | 时间 |
-| -------- | ---- | ---- |
-| napi-rs  | 144  | 1.0s |
-| preact   | 245  | 2.7s |
-| rolldown | 314  | 1.5s |
-| bluesky  | 1152 | 7.0s |
+| -------- | ----- | ---- |
+| napi-rs  | 144   | 1.0s |
+| preact   | 245   | 2.7s |
+| rolldown | 314   | 1.5s |
+| bluesky  | 1152  | 7.0s |
 
 ## 类型感知 Linting
 

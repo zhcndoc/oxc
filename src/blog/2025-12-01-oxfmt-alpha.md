@@ -1,5 +1,6 @@
 ---
 title: "Oxfmt: Oxc 格式化器 Alpha 版"
+date: 2025-12-01
 outline: deep
 authors:
   - boshen
@@ -137,7 +138,7 @@ cp .prettierrc.json .oxfmtrc.jsonc
 
 虽然在此 Alpha 版本中我们尚未支持 Prettier 的所有配置选项，但我们支持以下主要选项：`printWidth`、`tabWidth`、`useTabs`、`semi`、`singleQuote`、`quoteProps`、`jsxSingleQuote`、`trailingComma`、`bracketSpacing`、`objectWrap`、`bracketSameLine`、`arrowParens`、`endOfLine` 和 `singleAttributePerLine`。
 
-在我们的 [文档](https://oxc.rs/docs/guide/usage/formatter.html#configuration-file) 中查看所有选项。
+全部选项见 [配置文件参考](/docs/guide/usage/formatter/config-file-reference)。
 
 ### 终端输出
 

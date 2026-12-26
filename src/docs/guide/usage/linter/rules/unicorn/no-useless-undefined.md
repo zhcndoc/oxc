@@ -5,7 +5,7 @@ category: "Pedantic"
 version: "0.6.1"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "fixable_dangerous_fix_or_suggestion"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-undefined.md"
 ---
 
@@ -27,6 +27,9 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 和 `eslint/getter-return` 规则的默认行为冲突。对于这两个规则，你可以设置
 `allowImplicit` 选项来避免冲突。
 :::
+
+Removing trailing `undefined` arguments can change a function's behavior when it
+inspects the number of arguments. These fixes require `--fix-dangerously`.
 
 ### 为什么这不好？
 

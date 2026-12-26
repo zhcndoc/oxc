@@ -1,10 +1,12 @@
 # 名称混淆
 
-Oxc 压缩器可以缩短变量名和选定的属性名。
+Oxc 压缩器可缩短变量名、类私有成员名及所选属性名。
 
 ## 变量名
 
 变量名混淆默认启用。将 `mangle` 设置为 `false` 可禁用它，也可以传入对象进行配置。使用 `mangle.reserved` 可保持绑定名称完全不变，并防止 Oxc 生成这些名称。
+
+<a id="top-level-variables"></a>
 
 ### 顶层变量
 
@@ -80,6 +82,38 @@ const result = await minify("lib.js", code, {
     toplevel: true,
   },
 });
+```
+
+## 类私有成员 {#class-private-members}
+
+类私有成员名（例如 `#privateField`）默认会被缩短。设置 `mangle: false` 可以保留它们并关闭变量名缩短。私有成员名缩短无需 `mangleProps`，也不受其属性名称过滤器的影响。
+
+```js
+import { minify } from "oxc-minify";
+
+const code = `
+class Foo {
+  #privateField = 1;
+
+  method() {
+    return this.#privateField;
+  }
+}
+`;
+
+const result = await minify("lib.js", code, { compress: false });
+```
+
+输出会将声明和访问位置的 `#privateField` 都缩短为 `#e`。公有方法的名称保持原样。
+
+```js
+class Foo {
+  #e = 1;
+
+  method() {
+    return this.#e;
+  }
+}
 ```
 
 ## 属性名

@@ -1,12 +1,12 @@
 ---
 title: "react/refs | Oxlint"
 rule: "react/refs"
-category: "正确性"
+category: "Correctness"
 version: "1.79.0"
 default: false
 type_aware: false
 fix: "none"
-upstream: "https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/refs.md"
+upstream: "https://react.dev/reference/eslint-plugin-react-hooks/lints/refs"
 ---
 
 <!-- 此文件由 tasks/website_linter/src/rules/doc_page.rs 自动生成。请勿手动编辑。 -->

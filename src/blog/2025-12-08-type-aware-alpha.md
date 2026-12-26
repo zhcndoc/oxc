@@ -1,5 +1,6 @@
 ---
 title: 类型感知 Linting Alpha
+date: 2025-12-08
 outline: deep
 authors:
   - cameron
@@ -10,7 +11,7 @@ authors:
 
 <Alert type="info">
 
-**本文宣布类型感知 linting 的 Alpha 版本发布。** 类型感知 linting 此后已达到稳定版！有关最新功能和改进，请参阅[类型感知 Linting 稳定版公告](/blog/2026-07-22-type-aware-linting-stable)。
+**本文介绍类型感知检查的 alpha 版。** 类型感知检查现已进入 [稳定版](/blog/2026-07-22-type-aware-linting-stable)。有关如何用 `tsrs` 代替 `tsgolint`，请参阅 [当前配置指南](/docs/guide/usage/linter/type-aware#installation)。
 
 </Alert>
 
@@ -87,9 +88,9 @@ bunx oxlint --type-aware -A all -D typescript/no-floating-promises
 ## 性能
 
 | 项目            | Oxlint + 类型感知 | ESLint + typescript-eslint | 提升   |
-| --------------- | ----------------- | -------------------------- | ------ |
-| vuejs/core      | 2.531 s           | 20.800 s                   | 8.22x  |
-| outline/outline | 4.448 s           | 55.070 s                   | 12.38x |
+| --------------- | ------------------- | -------------------------- | ----------- |
+| vuejs/core      | 2.531 s             | 20.800 s                   | 8.22x       |
+| outline/outline | 4.448 s             | 55.070 s                   | 12.38x      |
 
 基准测试是在 MacBook Pro M2 Max 12 核心（8 个性能核心和 4 个能效核心）上进行的。
 

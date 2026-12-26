@@ -1,5 +1,6 @@
 ---
 title: Oxlint 正式发布
+date: 2023-12-12
 outline: deep
 authors:
   - boshen

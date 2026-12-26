@@ -1,7 +1,7 @@
 ---
 title: "jest/valid-expect | Oxlint"
 rule: "jest/valid-expect"
-category: "正确性"
+category: "Correctness"
 version: "0.0.14"
 default: false
 type_aware: false
@@ -20,7 +20,8 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 作用
 
-检查 `expect()` 是否被正确调用。
+Checks that `expect()` is called correctly.
+`vitest/valid-expect` also checks that `expectTypeOf()` calls use valid modifiers and invoke a matcher.
 
 ### 为什么这很糟糕？
 

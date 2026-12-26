@@ -197,7 +197,7 @@ pub struct RuleName {
 
 参见 [此问题](https://github.com/oxc-project/oxc/issues/14743) 了解如何在各种规则中正确记录配置选项的数十个示例。
 
-你可以通过运行 `cargo run -p website -- linter-rules --rule-docs target/rule-docs --git-ref $(git rev-parse HEAD)` 然后打开 `target/rule-docs/<plugin-name>/<rule-name>.md` 来查看生成的文档。
+运行 `cargo run -p website_linter rules --rule-docs target/rule-docs --git-ref $(git rev-parse HEAD)` 并打开 `target/rule-docs/<plugin-name>/<rule-name>.md`，即可查看生成的文档。
 
 ### 规则类别
 

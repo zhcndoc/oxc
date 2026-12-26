@@ -32,13 +32,15 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ```js
 export function doFoo(foo) {
-  // 不会从该作用域捕获任何内容，可以移动到外层作用域
+  // Does not capture anything from the scope, can be moved to the outer scope
   function doBar(bar) {
     return bar === "bar";
   }
   return doBar;
 }
+```
 
+```js
 function doFoo(foo) {
   const doBar = (bar) => {
     return bar === "bar";
@@ -56,7 +58,9 @@ function doBar(bar) {
 export function doFoo(foo) {
   return doBar;
 }
+```
 
+```js
 export function doFoo(foo) {
   function doBar(bar) {
     return bar === "bar" && foo.doBar(bar);

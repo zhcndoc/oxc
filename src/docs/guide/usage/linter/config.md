@@ -45,6 +45,8 @@ oxlint --config ./.oxlintrc.json
 }
 ```
 
+<a id="typescript-config-file-oxlint-config-ts"></a>
+
 ### TypeScript 配置文件（`oxlint.config.ts`）
 
 Oxlint 还支持名为 `oxlint.config.ts` 或 `oxlint.config.mts` 的 TypeScript 配置文件。
@@ -68,6 +70,8 @@ export default defineConfig({
 - 默认导出必须是一个对象，并且应使用 `defineConfig` 包装以获得类型支持。
 - TypeScript 配置需要基于 Node 的 `oxlint` 包（JS 运行时）。如果你使用的是独立二进制文件，请改用 `.oxlintrc.json`。
 - TypeScript 配置需要能够执行 TypeScript 的 Node 运行时（Node v22.18+ 或 v24+）。
+
+<a id="configuration-file-format"></a>
 
 ## 配置文件格式
 
@@ -120,7 +124,7 @@ export default defineConfig({
 :::
 
 - `options.typeAware` 等同于在 CLI 上传递 `--type-aware`。
-- `options.typeCheck`（实验性）等同于在 CLI 上传递 `--type-check`。
+- `options.typeCheck` 等同于在 CLI 上传递 `--type-check`。
 - `options.maxWarnings` 等同于在 CLI 上传递 `--max-warnings`。
 
 当 CLI 和配置值同时存在时，CLI 标志优先。

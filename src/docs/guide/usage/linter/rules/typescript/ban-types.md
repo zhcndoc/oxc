@@ -31,7 +31,7 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 - `typescript/no-unsafe-function-type`
 - `typescript/no-wrapper-object-types`
 - `typescript/no-restricted-types`（用于自定义类型禁止）
-  :::
+:::
 
 ### 为什么这不好？
 

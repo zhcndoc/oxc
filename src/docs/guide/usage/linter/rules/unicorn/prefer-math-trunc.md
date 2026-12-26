@@ -20,19 +20,20 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### 作用
 
-倾向于使用 [`Math.trunc()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/trunc) 而不是位运算，以获得更清晰且更可靠的结果。
+Prefers use of [`Math.trunc()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/trunc) instead of bitwise operations or `parseInt(String(x), 10)` for clarity and more reliable results.
 
-它会禁止使用以下位运算：
+It prevents the use of the following patterns:
 
 - `x | 0` ([`bitwise OR`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR) 与 0)
 - `~~x`（两个 [`bitwise NOT`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_NOT)）
 - `x >> 0` ([`Signed Right Shift`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Right_shift) 与 0)
 - `x << 0` ([`Left Shift`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Left_shift) 与 0)
 - `x ^ 0` ([`bitwise XOR Shift`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_XOR) 与 0)
+- `parseInt(String(x), 10)` and `Number.parseInt(String(x), 10)`
 
 ### 为什么这不好？
 
-使用位运算来截断数字并不清晰，而且在[某些情况下](https://stackoverflow.com/a/34706108/11687747)并不起作用。
+Using bitwise operations or `parseInt(String(x), 10)` to truncate numbers is not clear and does not work reliably in [some cases](https://stackoverflow.com/a/34706108/11687747).
 
 ### 示例
 
@@ -40,12 +41,14 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ```javascript
 const foo = 1.1 | 0;
+const bar = parseInt(String(foo), 10);
 ```
 
 此规则的**正确**代码示例：
 
 ```javascript
 const foo = Math.trunc(1.1);
+const bar = Math.trunc(foo);
 ```
 
 ## 如何使用
